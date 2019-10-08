@@ -33,4 +33,10 @@ in /etc/ltsp/ltsp.conf under the heading:
 
 which then gives the clients access to this cache.
 
+Once I make these alterations I need to run the commad:
+
+     ltsp initrd
+
+Whenever we edit these files this command then allows the clients to see them. Otherwise they go on as if we never made the changes.
+
 Richard Kweskin 08-Oct-2019
