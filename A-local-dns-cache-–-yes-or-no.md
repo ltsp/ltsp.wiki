@@ -8,7 +8,7 @@ Dnsmasq is like a swiss army knife and yet has a simple conf file in which to ma
 
 generates /etc/dnsmasq.d/ltsp-dnsmasq.conf and makes use of 5 options. It is equivalent to
 
-    ltsp dnsmasq –dns=0 –proxy-dhcp=1 –real-dhcp=1 –tftp=1
+    ltsp dnsmasq -–dns=0 -–proxy-dhcp=1 -–real-dhcp=1 -–tftp=1
 
 the fifth option is a space separated list of dns servers that only applies to the server and not including this option defaults to allowing the server to autodetect these servers.
 
@@ -16,11 +16,11 @@ The option dns=0 means that dnsmasq will not act as the local dns cache. For som
 
 So when I setup ltsp where the server has only one network interface (nic) I use:
 
-      ltsp dnsmasq –dns=1 –proxy-dhcp=1
+      ltsp dnsmasq -–dns=1 -–proxy-dhcp=1
 
 and for two nics:
 
-      ltsp dnsmasq –dns=1 –proxy-dhcp=0
+      ltsp dnsmasq -–dns=1 -–proxy-dhcp=0
 
 which activates the local dns cache for the server and insert the line:
 
