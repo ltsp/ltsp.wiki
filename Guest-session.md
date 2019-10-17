@@ -68,10 +68,11 @@ Now 230 users will be created with their `/home` folders in `/home/nfs` and the 
 
 
 ## /home/nfs as NFS share
-To serve only the guest accounts via NFS, the folder `/home/nfs` will be exported. This is done by adding the following line to `/etc/exports.d/ltsp-nfs.exports`.
+To serve only the guest accounts via NFS, the folder `/home/nfs` will be exported. This is done by running
 ```text
-/home/nfs               *(rw,async,no_subtree_check,no_root_squash,insecure)
+sudo ltsp nfs --nfs-home=1
 ```
+An existing configuration can be overwritten with the `--overwrite` option.
 
 
 ## Create the guest session
