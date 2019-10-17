@@ -24,7 +24,7 @@ RELOGIN=1
 PASSWORDS_GUEST="guest/guest"
 ```
 
-Change "SERVER_IP" to your NFS server address. The `FSTAB_NFS` line will mount the not yet configured `/home/nfs` NFS share to clients `/home`. By default each client computer gets a hostname consisting of "ltsp" and its IP address:
+Change `SERVER_IP` to your NFS server address. The `FSTAB_NFS` line will mount the not yet configured `/home/nfs` NFS share to clients `/home`. By default each client computer gets a hostname consisting of 'ltsp' and its IP address:
 ```text
 ltsp${IP}
 e.g
@@ -76,7 +76,7 @@ An existing configuration can be overwritten with the `--overwrite` option.
 
 
 ## Create the guest session
-With a custom xsession we are able to modify the `/home` folder before starting the desktop environment. For a new session the file `/usr/share/xsessions/guest.desktop` with the content
+With a custom xsession we are able to modify the `/home` folder before starting the desktop environment. For a new session the file `/etc/ltsp/guest.desktop` with the content
 ```text
 [Desktop Entry]
 Name=Guest Session
@@ -86,7 +86,11 @@ Type=Application
 DesktopNames=GUEST
 ```
 
-is needed. Upon logging in `/etc/ltsp/setupsession.sh` will be executed.
+is needed. By keeping the session file in the `/etc/ltsp/` directory it will not be included in the client image, but instead can be symlinked with a `POST_INIT` hook in the `[client]` section of `/etc/ltsp/ltsp.conf`:
+```
+POST_INIT_link="ln -s /etc/ltsp/guest.desktop /usr/share/xsessions/guest.desktop"
+```
+This allows the session to used with other images and changes can be applied without running `ltsp image` again. Running `ltsp initrd` suffices.
 
 Create the script `/etc/ltsp/setupsession.sh` with the content:
 ```text
@@ -98,7 +102,6 @@ startxfce4
 FIXME delete only if guest
 
 This deletes the `/home` folder of the user logging in and creates a new one. Basic config files can reside in `/etc/ltsp/template/` to be copied to the new `/home` folder (eg. custom panel layouts with `.config` files).
-
 
 By adding 
 ```text
