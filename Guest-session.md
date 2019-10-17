@@ -92,7 +92,7 @@ POST_INIT_link="ln -s /etc/ltsp/guest.desktop /usr/share/xsessions/guest.desktop
 ```
 This allows the session to be used with other images and changes can be applied without running `ltsp image` again. Running `ltsp initrd` suffices.
 
-Create the script `/etc/ltsp/setupsession.sh` with the content:
+Now create the script `/etc/ltsp/setupsession.sh` with the content:
 ```text
 #!/bin/bash
 rm -R /home/${USER}; mkdir -p /home/${USER}; rsync -rtvp /etc/ltsp/template/ /home/${USER}; chown -R ${USER}:${USER} /home/${USER}
