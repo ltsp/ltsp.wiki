@@ -90,7 +90,7 @@ is needed. By keeping the session file in the `/etc/ltsp/` directory it will not
 ```
 POST_INIT_link="ln -s /etc/ltsp/guest.desktop /usr/share/xsessions/guest.desktop"
 ```
-This allows the session to used with other images and changes can be applied without running `ltsp image` again. Running `ltsp initrd` suffices.
+This allows the session to be used with other images and changes can be applied without running `ltsp image` again. Running `ltsp initrd` suffices.
 
 Create the script `/etc/ltsp/setupsession.sh` with the content:
 ```text
