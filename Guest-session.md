@@ -39,7 +39,7 @@ for client IP 192.168.67.32
 By using the following script several users with the name `guest${ip}` will be created. The variable `ip` ranges from 20 to 250. This should be changed depending on the IP address range in `/etc/dnsmasq.d/ltsp-dnsmasq.conf` or how the router is configured.
 To run the small script create a file, eg. `createguests.sh` paste the content 
 
-```text
+```bash
 base="guest"
 pass="guest"
 
