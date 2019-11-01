@@ -12,24 +12,34 @@ The systemd service unit (join.service):
 
 <code>
 [Unit]
+
 Description=Join Domain
+
 After=network-online.target winbind.service
 
+
 [Service]
+
 Type=simple
+
 ExecStart=/usr/local/bin/join_domain.sh
 
+
 [Install]
+
 WantedBy=multi-user.target
 </code>
+
 Enable the unit:
 
-systemctl enable join.service
+<code>systemctl enable join.service</code>
 
 This is the join_domain.sh script:
 
+<code>
 #!/bin/sh
 echo -n 'passwd' | net rpc join -U administrator
+</code>
 
 This script contains the password of the domain administrator in clear, so this is a security issue. For a production environment I will have to find another solution, but at this point for testing purposes this works.
 
