@@ -8,7 +8,7 @@ In the next step, you need to disable pamltsp completely by creating an empty /e
 
 Now, we have to face the problem that each client needs to join the samba domain on boot. To achieve this, I created a systemd service unit which starts a short script on boot to join the domain.
 
-The systemd service unit (join.service):
+<b>The systemd service unit (join.service):</b>
 
 
 [Unit]
@@ -30,11 +30,12 @@ ExecStart=/usr/local/bin/join_domain.sh
 WantedBy=multi-user.target
 
 
-Enable the unit:
+
+<b>Enable the unit:</b>
 
 <code>systemctl enable join.service</code>
 
-This is the join_domain.sh script:
+<b>This is the join_domain.sh script:</b>
 
 #!/bin/sh
 
