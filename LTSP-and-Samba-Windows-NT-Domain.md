@@ -10,8 +10,8 @@ Now, we have to face the problem that each client needs to join the samba domain
 
 The systemd service unit (join.service):
 
-`
-[Unit]
+
+`[Unit]
 Description=Join Domain
 After=network-online.target winbind.service
 
@@ -20,8 +20,7 @@ Type=simple
 ExecStart=/usr/local/bin/join_domain.sh
 
 [Install]
-WantedBy=multi-user.target
-`
+WantedBy=multi-user.target`
 
 Enable the unit:
 
