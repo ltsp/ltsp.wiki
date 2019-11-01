@@ -39,6 +39,7 @@ WantedBy=multi-user.target
 
 <nowiki>
 #!/bin/sh
+
 echo -n 'passwd' | net rpc join -U administrator
 </nowiki>
 
