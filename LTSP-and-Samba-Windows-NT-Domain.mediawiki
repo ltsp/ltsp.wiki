@@ -37,10 +37,11 @@ WantedBy=multi-user.target
 
 <b>This is the join_domain.sh script:</b>
 
+<code>
 #!/bin/sh
 
 echo -n 'passwd' | net rpc join -U administrator
-
+</code>
 
 This script contains the password of the domain administrator in clear, so this is a security issue. For a production environment I will have to find another solution, but at this point for testing purposes this works.
 
