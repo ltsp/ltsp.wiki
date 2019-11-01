@@ -10,7 +10,8 @@ Now, we have to face the problem that each client needs to join the samba domain
 
 The systemd service unit (join.service):
 
-`[Unit]
+`
+[Unit]
 Description=Join Domain
 After=network-online.target winbind.service
 
@@ -19,16 +20,21 @@ Type=simple
 ExecStart=/usr/local/bin/join_domain.sh
 
 [Install]
-WantedBy=multi-user.target`
+WantedBy=multi-user.target
+`
 
 Enable the unit:
 
-`systemctl enable join.service`
+`
+systemctl enable join.service
+`
 
 This is the join_domain.sh script:
 
-`#!/bin/sh
-echo -n 'passwd' | net rpc join -U administrator`
+`
+#!/bin/sh
+echo -n 'passwd' | net rpc join -U administrator
+`
 
 This script contains the password of the domain administrator in clear, so this is a security issue. For a production environment I will have to find another solution, but at this point for testing purposes this works.
 
