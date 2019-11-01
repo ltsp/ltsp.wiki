@@ -12,7 +12,7 @@ The systemd service unit (join.service):
 
 <code>
 [Unit]
-
+</br>
 Description=Join Domain
 
 After=network-online.target winbind.service
