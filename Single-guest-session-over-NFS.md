@@ -83,8 +83,7 @@ As the release in the distro is old, replace it with the latest:
 wget https://github.com/rdesktop/rdesktop/releases/download/v1.8.6/rdesktop-1.8.6.tar.gz
 tar xvzf rdesktop-1.8.6.tar.gz
 cd rdesktop-1.8.6/
-sudo apt install build-essential
-sudo apt install libssl-dev
+sudo apt install build-essential libx11-dev libssl-dev
 ./configure --disable-credssp --disable-smartcard
 ```
 
