@@ -102,9 +102,9 @@ This makes the server /home/guest available in read-only mode in the client /etc
 while the /home/guest on the client actually maps to a different server directory for each client, /home/nfs/$MAC_ADDRESS/home
 
 Run these commands and reboot the client:
-1. ltsp image /
-2. ltsp initrd
-3. ltsp ipxe
+1. `ltsp image /`
+2. `ltsp initrd`
+3. `ltsp ipxe`
 
 
 
