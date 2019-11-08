@@ -1,0 +1,98 @@
+## About
+The goal here is to have a single guest session (user) which is loaded over NFS from a RO mount. The computers `/home` folder are created based on MAC addresses and everything is wiped upon reboot as the NFS mount decides how the guest session should look like.
+
+Everything is saved, even settings, which means that you administer the guest account on the server and don't have to make the changes on every single PC.
+
+In addition, the clients will PXE boot from the server.
+
+## Requirements
+- Ubuntu 18.04 MATE (i386 or x64) that will act as the LTSP server
+- LTSP 2019
+- Client PCs that are PXE booting
+
+## LTSP installation
+To install LTSP [visit the installation docs](https://ltsp.github.io/docs/installation/).
+
+## ltstp.conf
+Under the **clients** section, set these values:
+
+```
+[clients]
+# Specify an /etc/fstab line for NFS home; note this is insecure
+# FSTAB_HOME="server:/home /home nfs defaults,nolock 0 0"
+##### https://github.com/ltsp/community/issues/47#issuecomment-549017534
+POST_INIT_CREATE_DIRS="
+mount 192.168.2.4:/home/nfs /mnt
+mkdir -p /mnt/$MAC_ADDRESS/home/guest
+chown guest:guest /mnt/$MAC_ADDRESS/home/guest
+umount /mnt
+mkdir -p /etc/guest-template
+sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
+"
+FSTAB_HOME="192.168.2.4:/home/nfs/$MAC_ADDRESS/home /home nfs defaults,nolock 0 0"
+FSTAB_TEMPLATE="192.168.2.4:/home/guest /etc/guest-template nfs defaults,nolock,ro 0 0"
+# Autologin on boot and when logging out
+AUTOLOGIN="guest"
+POST_INIT_ENABLE_EPOPTES_CLIENT="systemctl enable --quiet --root=/ --no-reload epoptes-client"
+LIGHTDM_CONF="allow-guest=false"
+# In some cases very old client PCs might need longer time to login.
+# RELOGIN_TIMEOUT=3
+# For some reason dual screens didn't work without this setting
+# Dual screens (VGA + DP1)
+# POST_INIT_ENABLE_DP1="echo on > /sys/class/drm/card0-DP-1/status"
+```
+
+Under the **server** section set this (optional)
+```
+Makes the ipxe menu show for 5 milliseconds (i.e hide it)
+MENU_TIMEOUT="5"
+```
+
+## Prepare the guest account
+1. Create a new account on the server called "guest"
+2. Configure it how you would like it to look
+3. Logout
+
+## Rdesktop
+This is what I entered as a .desktop file under `/home/guest`, yours might be different:
+
+```
+# LANDSKRONA01
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=true
+Icon=computer
+Icon[en_US]=computer
+Name[en_US]=LANDSKRONA01
+Comment[en_US]=Anslut till LANDSKRONA01
+Exec=rdesktop 192.168.7.70 -B -b -x 0x81 -P -D -r sound:local -f -k sv -d DOMAIN
+Name=LANDSKRONA01
+Comment=Anslut till LANDSKRONA01
+```
+
+#### Install rdesktop 
+As the release in the distro is old, replace it with the latest:
+
+```
+wget https://github.com/rdesktop/rdesktop/releases/download/v1.8.6/rdesktop-1.8.6.tar.gz
+tar xvzf rdesktop-1.8.6.tar.gz
+cd rdesktop-1.8.6/
+sudo apt install build-essential
+sudo apt install libssl-dev
+./configure --disable-credssp --disable-smartcard
+```
+
+## Prepare the NFS mount
+1. `sudo mkdir /home/nfs`
+2. `sudo nano /etc/exports.d/local.exports`
+3. Paste this:
+```
+/home/nfs	*(rw,async,crossmnt,no_subtree_check,no_root_squash,insecure)
+/home/guest	*(ro,async,crossmnt,no_subtree_check,no_root_squash,insecure)
+```
+4. `sudo exportfs -ra`
+
+
+
