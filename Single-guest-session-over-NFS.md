@@ -85,6 +85,8 @@ tar xvzf rdesktop-1.8.6.tar.gz
 cd rdesktop-1.8.6/
 sudo apt install build-essential libx11-dev libssl-dev
 ./configure --disable-credssp --disable-smartcard
+make
+make install
 ```
 
 ## Prepare the NFS mount
