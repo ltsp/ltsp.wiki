@@ -54,6 +54,8 @@ MENU_TIMEOUT="5"
 3. Logout
 
 ## Rdesktop
+I fiddled around with `xfrerdp2-dev`, but never got it to work the way I wanted. If anyone knows how to make desktop shortcuts with `xfreerdp2-dev`, please let me know!
+
 This is what I entered as a .desktop file under `/home/guest`, yours might be different:
 
 ```
@@ -93,6 +95,11 @@ sudo apt install libssl-dev
 /home/guest	*(ro,async,crossmnt,no_subtree_check,no_root_squash,insecure)
 ```
 4. `sudo exportfs -ra`
+
+## Done
+
+This makes the server /home/guest available in read-only mode in the client /etc/guest-template,
+while the /home/guest on the client actually maps to a different server directory for each client, /home/nfs/$MAC_ADDRESS/home
 
 
 
