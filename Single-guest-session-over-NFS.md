@@ -29,7 +29,8 @@ mkdir -p /mnt/$MAC_ADDRESS/home/guest
 chown guest:guest /mnt/$MAC_ADDRESS/home/guest
 umount /mnt
 mkdir -p /etc/guest-template
-sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
+# This was needed on kernel 4.10 for some reason (not with 5.0):
+# sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
 "
 FSTAB_HOME="192.168.2.4:/home/nfs/$MAC_ADDRESS/home /home nfs defaults,nolock 0 0"
 FSTAB_TEMPLATE="192.168.2.4:/home/guest /etc/guest-template nfs defaults,nolock,ro 0 0"
