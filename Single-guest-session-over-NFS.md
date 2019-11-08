@@ -14,6 +14,8 @@ In addition, the clients will PXE boot from the server.
 To install LTSP [visit the installation docs](https://ltsp.github.io/docs/installation/).
 
 ## ltstp.conf
+Run this to create a .conf file: `install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.conf`
+
 Under the **clients** section, set these values:
 
 ```
