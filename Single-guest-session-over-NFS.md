@@ -1,5 +1,5 @@
 ## About
-The goal here is to have a single guest session (user) which is loaded over NFS from a RO mount. The computers `/home` folder are created based on MAC addresses and everything is wiped upon reboot as the NFS mount decides how the guest session should look like.
+The goal here is to have a single guest session (user) which is loaded over NFS from an RO mount. The computers `/home` folder are created based on MAC addresses and everything is wiped upon reboot as the NFS mount decides how the guest session should look like.
 
 Everything is saved, even settings, which means that you administer the guest account on the server and don't have to make the changes on every single PC.
 
