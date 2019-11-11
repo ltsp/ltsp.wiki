@@ -106,6 +106,7 @@ make install
 rsync -aA --delete /etc/guest-template/ /home/guest/
 exec "$@"
 ```
+6. `chmod +x /etc/ltsp/ltsp-session`
 
 ## Done
 
