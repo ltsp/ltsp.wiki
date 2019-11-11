@@ -104,7 +104,7 @@ make install
 5. Create a file with `nano /etc/ltsp/ltsp-session` and paste this
 ```
 #!/bin/bash
-rsync -aAR --delete /etc/guest-template/ /home/guest/
+rsync -a --delete /etc/guest-template/ /home/guest/
 exec "$@"
 ```
 6. `chmod +x /etc/ltsp/ltsp-session`
