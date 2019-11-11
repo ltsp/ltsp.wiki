@@ -47,8 +47,8 @@ LIGHTDM_CONF="allow-guest=false"
 
 Under the **server** section set this (optional)
 ```
-Makes the ipxe menu show for 5 milliseconds (i.e hide it)
-MENU_TIMEOUT="5"
+Hides the ipxe menu
+MENU_TIMEOUT="-1"
 ```
 
 ## Prepare the guest account
@@ -56,7 +56,8 @@ MENU_TIMEOUT="5"
 2. Configure it how you would like it to look
 3. Logout
 
-## Rdesktop
+**Add shortcuts for Rdesktop**
+
 I fiddled around with `xfrerdp2-dev`, but never got it to work the way I wanted. If anyone knows how to make desktop shortcuts with `xfreerdp2-dev`, please let me know!
 
 This is what I entered as a .desktop file under `/home/guest`, yours might be different:
