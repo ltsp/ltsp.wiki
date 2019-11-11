@@ -56,9 +56,13 @@ MENU_TIMEOUT="-1"
 2. Configure it how you would like it to look
 3. Logout
 
-**Add shortcuts for Rdesktop**
+**Install FreeRDP**
 
-I fiddled around with `xfrerdp2-dev`, but never got it to work the way I wanted. If anyone knows how to make desktop shortcuts with `xfreerdp2-dev`, please let me know!
+If you intend to use the client for RDP, these are the steps to take.
+
+`sudo apt install freerdp2-x11` 
+
+**Add shortcuts for FreeRDP**
 
 This is what I entered as a .desktop file under `/home/guest`, yours might be different:
 
@@ -73,22 +77,9 @@ Icon=computer
 Icon[en_US]=computer
 Name[en_US]=LANDSKRONA01
 Comment[en_US]=Anslut till LANDSKRONA01
-Exec=rdesktop 192.168.7.70 -B -b -x 0x81 -P -D -r sound:local -f -k sv -d DOMAIN
+Exec=xfreerdp /v:192.168.7.77 /f /bpp:8 /kbd:Swedish /fonts /d:DOMAIN /sec:tls /u:'' /cert-ignore /sound /compression /fonts /network:broadband
 Name=LANDSKRONA01
 Comment=Anslut till LANDSKRONA01
-```
-
-#### Install rdesktop 
-As the release in the distro is old, replace it with the latest:
-
-```
-wget https://github.com/rdesktop/rdesktop/releases/download/v1.8.6/rdesktop-1.8.6.tar.gz
-tar xvzf rdesktop-1.8.6.tar.gz
-cd rdesktop-1.8.6/
-sudo apt install build-essential libx11-dev libssl-dev
-./configure --disable-credssp --disable-smartcard
-make
-make install
 ```
 
 ## Prepare the NFS mount
@@ -107,7 +98,7 @@ make install
 rsync -a --delete /etc/guest-template/ /home/guest/
 exec "$@"
 ```
-6. `chmod +x /etc/ltsp/ltsp-session`
+6. `sudo chmod +x /etc/ltsp/ltsp-session`
 
 ## Done
 
