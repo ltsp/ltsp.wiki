@@ -100,6 +100,13 @@ make install
 ```
 4. `sudo exportfs -ra`
 
+5. Create a file with `nano /etc/ltsp/ltsp-session` and paste this
+```
+#!/bin/bash
+rsync -aA --delete /etc/guest-template/ /home/guest/
+exec "$@"
+```
+
 ## Done
 
 This makes the server /home/guest available in read-only mode in the client /etc/guest-template,
