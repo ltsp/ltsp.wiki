@@ -24,16 +24,15 @@ Under the **clients** section, set these values:
 # FSTAB_HOME="server:/home /home nfs defaults,nolock 0 0"
 ##### https://github.com/ltsp/community/issues/47#issuecomment-549017534
 POST_INIT_CREATE_DIRS="
-mount 192.168.2.4:/home/nfs /mnt
+mount your-server-ip:/home/nfs /mnt
 mkdir -p /mnt/$MAC_ADDRESS/home/guest
 chown guest:guest /mnt/$MAC_ADDRESS/home/guest
 umount /mnt
 mkdir -p /etc/guest-template
-# This was needed on kernel 4.10 for some reason (not with 5.0):
-# sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
+sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
 "
-FSTAB_HOME="192.168.2.4:/home/nfs/$MAC_ADDRESS/home /home nfs defaults,nolock 0 0"
-FSTAB_TEMPLATE="192.168.2.4:/home/guest /etc/guest-template nfs defaults,nolock,ro 0 0"
+FSTAB_HOME="your-server-ip:/home/nfs/$MAC_ADDRESS/home /home nfs defaults,nolock 0 0"
+FSTAB_TEMPLATE="your-server-ip:/home/guest /etc/guest-template nfs defaults,nolock,ro 0 0"
 # Autologin on boot and when logging out
 AUTOLOGIN="guest"
 POST_INIT_ENABLE_EPOPTES_CLIENT="systemctl enable --quiet --root=/ --no-reload epoptes-client"
