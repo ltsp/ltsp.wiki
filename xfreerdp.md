@@ -1,7 +1,9 @@
+Install default ltsp.conf
 `install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.conf`
 `nano -w /etc/ltsp/ltsp.conf`
-
+Under the clients section, set these values:
 ```
+[clients]
 # Create a user that is local to the client, so that authentication/SSHFS/NFS aren't needed:
 PRE_INIT_KIOSK_USER='mkdir -p /run/home && useradd --base-dir=/run/home --comment="kiosk user" --create-home --shell=/bin/bash --system kiosk'
 
