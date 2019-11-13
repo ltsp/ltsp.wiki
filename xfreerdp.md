@@ -2,6 +2,8 @@ Install default ltsp.conf
 
 `install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.conf`
 
+Edit ltsp.conf
+
 `nano -w /etc/ltsp/ltsp.conf`
 
 Under the `[clients]` section, set these values:
@@ -20,7 +22,9 @@ POST_INIT_XFREERDP_SESSION="ln -s /etc/ltsp/xfreerdp.desktop /usr/share/xsession
 POST_INIT_KIOSK_DMRC='printf "[Desktop]\nSession=xfreerdp\n" > /run/home/kiosk/.dmrc'
 ```
 
-I used this /etc/ltsp/xfreerdp.desktop:
+Edit custom session
+
+`nano -w /etc/ltsp/xfreerdp.desktop`
 ```
 [Desktop Entry]
 Name=XTERM
