@@ -2,7 +2,7 @@
 
 ```
 # Create a user that is local to the client, so that authentication/SSHFS/NFS aren't needed:
-PRE_INIT_KIOSK_USER="mkdir -p /run/home && useradd --base-dir=/run/home --comment='kiosk user' --create-home --shell=/bin/bash --system kiosk"
+PRE_INIT_KIOSK_USER='mkdir -p /run/home && useradd --base-dir=/run/home --comment="kiosk user" --create-home --shell=/bin/bash --system kiosk'
 
 # Enable autologin for that user:
 AUTOLOGIN=kiosk
