@@ -1,5 +1,7 @@
 Install default ltsp.conf
+
 `install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.conf`
+
 `nano -w /etc/ltsp/ltsp.conf`
 
 Under the `[clients]` section, set these values:
