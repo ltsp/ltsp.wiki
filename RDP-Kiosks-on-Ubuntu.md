@@ -1,4 +1,5 @@
-I'm trying to present my client with a simple RDP login when the client boots using Ubuntu 19.10 and 18.04..
+I'm trying to present my client with a simple RDP login when the client boots using Ubuntu 19.10 and 18.04.
+I have set up the Ubuntu server, and Windows VM using these instructions: https://jphein.com/how-to-install-run-windows-2016-server-desktop-experience-under-kvm-on-ubuntu-with-high-performance-networking-hard-drive-and-display-drivers-then-configure-for-remote-desktop-thin-clients-wit/
 
 Currently I've found 4 possible ways:
 
