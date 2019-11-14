@@ -48,7 +48,7 @@ This doesn't run xfreerdp. It just runs xterm (install it if you don't have it).
 
 P.S. after you get this going, you may optimize it by running the lighter "nodm" instead of "lightdm"; I can add code in LTSP that makes AUTOLOGIN work in nodm too at that point.
 
-Example RDP script using xfreerdp 
+Example RDP script using xfreerdp with a zenity username and password prompt.
 `nano -w /etc/ltsp/xfreerdp.desktop`
 ```
 [Desktop Entry]
@@ -65,12 +65,30 @@ Keywords=launch;xfreerdp;desktop;session;
 `sudo nano /etc/ltsp/xrdp`
 ```
 #!/bin/bash
+RDP_SERVER=""
+RDP_DOMAIN=""
+WELCOME_TITLE=""
+WELCOME_WIDTH=""
+WELCOME_HEIGHT=""
+WELCOME_URL=""
+RDP_OPTIONS="/sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* -floatbar +fonts"
+
 x-window-manager &
         xset s off         # don't activate screensaver
         xset -dpms         # disable DPMS (Energy Star) features.
         xset s noblank     # don't blank the video device
-        /usr/bin/xfreerdp /v:{rdp server} /d:{domain} /u:{user} /p:{password} /sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* -floatbar +fonts
-/sbin/poweroff
+        zenity --text-info --title=$WELCOME_TITLE --width=$WELCOME_WIDTH --height=$WELCOME_HEIGHT  --html --url=$WELCOME_URL
+        /usr/bin/xfreerdp /v:$RDP_SERVER /d:$RDP_DOMAIN $RDP_OPTIONS \
+/u:$(zenity \
+--entry \
+--title="Username" \
+--text="Please enter your first name:") \
+/p:$(zenity \
+--entry \
+--title="Passphrase" \
+--text="Please enter your _passphrase:" \
+--hide-text) \
+#/sbin/poweroff
 ```
 
 Example RDP using remmina /etc/ltsp/remrdp
