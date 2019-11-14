@@ -1,6 +1,6 @@
 RDP Auto Session
 This requires LightDM. Be sure to install it and configure it as the default DM.
-`sudo apt install lightdm`
+`sudo apt install lightdm && sudo ltsp image /`
   
 Install default ltsp.conf
 
