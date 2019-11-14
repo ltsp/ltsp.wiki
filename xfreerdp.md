@@ -109,9 +109,11 @@ x-window-manager &
         xset s off         # don't activate screensaver
         xset -dpms         # disable DPMS (Energy Star) features.
         xset s noblank     # don't blank the video device
-        /usr/bin/xfreerdp /etc/ltsp/connect.remmina
+        /usr/bin/remmina /etc/ltsp/connect.remmina
 /sbin/poweroff
 ```
-/etc/ltsp/connect.remmina
+
+`sudo nano /etc/ltsp/connect.remmina`
 ```
+sample remmina profile
 ```
