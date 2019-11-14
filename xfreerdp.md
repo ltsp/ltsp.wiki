@@ -100,6 +100,8 @@ x-window-manager &
 
 `sudo ltsp initrd`
 
+***
+
 Example RDP using remmina 
 
 `sudo nano /etc/ltsp/remrdp`
