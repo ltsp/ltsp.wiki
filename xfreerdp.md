@@ -1,3 +1,7 @@
+RDP Auto Session
+This requires LightDM. Be sure to install it and configure it as the default DM.
+`sudo apt install lightdm`
+  
 Install default ltsp.conf
 
 `install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.conf`
@@ -20,6 +24,7 @@ POST_INIT_XFREERDP_SESSION="ln -s /etc/ltsp/xfreerdp.desktop /usr/share/xsession
 
 # And set it as the default session of this user:
 POST_INIT_KIOSK_DMRC='printf "[Desktop]\nSession=xfreerdp\n" > /run/home/kiosk/.dmrc'
+LIGHTDM_CONF='user-session=xfreerdp'
 ```
 
 Edit custom session
