@@ -49,6 +49,7 @@ This doesn't run xfreerdp. It just runs xterm (install it if you don't have it).
 P.S. after you get this going, you may optimize it by running the lighter "nodm" instead of "lightdm"; I can add code in LTSP that makes AUTOLOGIN work in nodm too at that point.
 
 Example RDP script using xfreerdp with a zenity username and password prompt.
+
 `nano -w /etc/ltsp/xfreerdp.desktop`
 ```
 [Desktop Entry]
@@ -91,7 +92,9 @@ x-window-manager &
 #/sbin/poweroff
 ```
 
-Example RDP using remmina /etc/ltsp/remrdp
+Example RDP using remmina 
+
+`sudo nano /etc/ltsp/remrdp`
 ```
 #!/bin/bash
 x-window-manager &
