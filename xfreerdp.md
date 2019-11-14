@@ -72,7 +72,7 @@ WELCOME_TITLE="Welcome"
 WELCOME_WIDTH="600"
 WELCOME_HEIGHT="600"
 WELCOME_URL="https://ltsp.github.io/"
-RDP_OPTIONS="/sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* -floatbar +fonts"
+RDP_OPTIONS="/sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* +fonts"
 
 x-window-manager &
         xset s off         # don't activate screensaver
