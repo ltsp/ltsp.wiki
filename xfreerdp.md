@@ -68,10 +68,10 @@ Keywords=launch;xfreerdp;desktop;session;
 #!/bin/bash
 RDP_SERVER=""
 RDP_DOMAIN=""
-WELCOME_TITLE=""
-WELCOME_WIDTH=""
-WELCOME_HEIGHT=""
-WELCOME_URL=""
+WELCOME_TITLE="Welcome"
+WELCOME_WIDTH="600"
+WELCOME_HEIGHT="600"
+WELCOME_URL="https://ltsp.github.io/"
 RDP_OPTIONS="/sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* -floatbar +fonts"
 
 x-window-manager &
