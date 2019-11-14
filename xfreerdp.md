@@ -91,6 +91,9 @@ x-window-manager &
 --hide-text) \
 #/sbin/poweroff
 ```
+`sudo chmod +x /etc/ltsp/xrdp`
+
+`sudo ltsp initrd`
 
 Example RDP using remmina 
 
