@@ -47,3 +47,42 @@ Then run
 This doesn't run xfreerdp. It just runs xterm (install it if you don't have it). Then from that xterm, you can play with xfreerdp and its parameters (e.g. xfreerdp /v:server /f /u:''), and once you get this right, just modify the Exec= line in /etc/ltsp/xfreerdp.desktop, and run ltsp initrd to propagate it to the client.
 
 P.S. after you get this going, you may optimize it by running the lighter "nodm" instead of "lightdm"; I can add code in LTSP that makes AUTOLOGIN work in nodm too at that point.
+
+Example RDP script using xfreerdp 
+`nano -w /etc/ltsp/xfreerdp.desktop`
+```
+[Desktop Entry]
+Name=xfreerdp
+Comment=This session runs Remote Desktop
+Exec=/etc/ltsp/xrdp
+TryExec=/etc/ltsp/xrdp
+Icon=xfreerdp
+Type=Application
+DesktopNames=xfreerdp
+Keywords=launch;xfreerdp;desktop;session;
+```
+
+`sudo nano /etc/ltsp/xrdp`
+```
+#!/bin/bash
+x-window-manager &
+        xset s off         # don't activate screensaver
+        xset -dpms         # disable DPMS (Energy Star) features.
+        xset s noblank     # don't blank the video device
+        /usr/bin/xfreerdp /v:{rdp server} /d:{domain} /u:{user} /p:{password} /sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* -floatbar +fonts
+/sbin/poweroff
+```
+
+Example RDP using remmina /etc/ltsp/remrdp
+```
+#!/bin/bash
+x-window-manager &
+        xset s off         # don't activate screensaver
+        xset -dpms         # disable DPMS (Energy Star) features.
+        xset s noblank     # don't blank the video device
+        /usr/bin/xfreerdp /etc/ltsp/connect.remmina
+/sbin/poweroff
+```
+/etc/ltsp/connect.remmina
+```
+```
