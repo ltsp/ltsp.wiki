@@ -26,6 +26,11 @@ POST_INIT_XFREERDP_SESSION="ln -s /etc/ltsp/xfreerdp.desktop /usr/share/xsession
 POST_INIT_KIOSK_DMRC='printf "[Desktop]\nSession=xfreerdp\n" > /run/home/kiosk/.dmrc'
 LIGHTDM_CONF='user-session=xfreerdp'
 ```
+Optional: Under [common] section add:
+```
+# Disable iPXE menu
+MENU_TIMEOUT="-1"
+```
 
 Edit custom session
 
