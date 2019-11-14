@@ -104,6 +104,7 @@ x-window-manager &
 `sudo ltsp initrd`
 
 #Install freerdp2 and zenity if you don't have them
+
 `sudo apt install freerdp2-x11 zenity`
 `sudo ltsp image /`
 
