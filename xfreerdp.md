@@ -31,6 +31,7 @@ Optional: Under [common] section add:
 # Disable iPXE menu
 MENU_TIMEOUT="-1"
 ```
+`sudo ltsp ipxe`
 
 Edit custom session
 
