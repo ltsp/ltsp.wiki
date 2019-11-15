@@ -6,6 +6,7 @@ Then you need to use nfs to export the user homes (<code>nfs -h1</code>). I know
 
 In the next step, you need to disable pamltsp completely by creating an empty <code>/etc/ltsp/client/init/54-pam.sh</code> and running <code>ltsp initrd</code>.
 
+
 Now, we have to face the problem that each client needs to join the samba domain on boot. To achieve this, I created a systemd service unit in <code>/etc/systemd/system/</code> which starts a short script on boot to join the domain.
 
 <b>The systemd service unit (join.service):</b>
@@ -23,6 +24,7 @@ ExecStart=/usr/local/bin/join_domain.sh
 WantedBy=multi-user.target
 ```
 Set proper permissions: <code>chmod 755 /etc/systemd/system/join.service</code>
+
 
 <b>Enable the unit:</b>
 
