@@ -2,6 +2,8 @@
 This requires LightDM. Be sure to install it and configure it as the default DM. 
 GDM3 and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. I used Ubuntu 19.10 Desktop fresh install, and then followed the LTSP install docs here: https://ltsp.github.io/docs/
 
+Install LightDM and update client image
+
 `sudo apt install lightdm && sudo ltsp image /`
   
 Install default ltsp.conf
