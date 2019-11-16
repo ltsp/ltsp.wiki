@@ -1,5 +1,7 @@
 RDP Auto Session
-This requires LightDM. Be sure to install it and configure it as the default DM.
+This requires LightDM. Be sure to install it and configure it as the default DM. 
+GDM3 and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. 
+
 `sudo apt install lightdm && sudo ltsp image /`
   
 Install default ltsp.conf
@@ -18,12 +20,26 @@ PRE_INIT_KIOSK_USER='mkdir -p /run/home && useradd --base-dir=/run/home --commen
 # Enable autologin for that user:
 AUTOLOGIN=kiosk
 
+# Enable relogin if log out
+RELOGIN=1
+
 # Create an appropriate session in /etc/ltsp, then symlink it:
 POST_INIT_XFREERDP_SESSION="ln -s /etc/ltsp/xfreerdp.desktop /usr/share/xsessions/xfreerdp.desktop"
 
 # And set it as the default session of this user:
-POST_INIT_KIOSK_DMRC='printf "[Desktop]\nSession=xfreerdp\n" > /run/home/kiosk/.dmrc'
 LIGHTDM_CONF='user-session=xfreerdp'
+
+#GNOME 2 (MATE?)
+#In GNOME 2, the .dmrc file in the user home directory was used to create default sessions. This .dmrc file is no longer used in GNOME 3.
+#POST_INIT_KIOSK_DMRC='printf "[Desktop]\nSession=xfreerdp\n" > /run/home/kiosk/.dmrc'
+
+#GNOME 3
+#To specify a default session for a user, update the user’s account service in the #/var/lib/AccountsService/users/username file:
+##[User]
+##Language=
+##XSession=xfreerdp
+GDM3_CONF='XSession=xfreerdp' #Maybe?
+
 ```
 Optional: Under [common] section add:
 ```
