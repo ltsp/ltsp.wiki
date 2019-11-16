@@ -23,7 +23,7 @@ PRE_INIT_KIOSK_USER='mkdir -p /run/home && useradd --base-dir=/run/home --commen
 AUTOLOGIN=kiosk
 
 # Enable relogin if log out
-#RELOGIN=1
+RELOGIN=kiosk
 
 # Create an appropriate session in /etc/ltsp, then symlink it:
 POST_INIT_XFREERDP_SESSION="ln -s /etc/ltsp/xfreerdp.desktop /usr/share/xsessions/xfreerdp.desktop"
