@@ -107,23 +107,3 @@ x-window-manager &
 `sudo apt install freerdp2-x11 zenity && sudo ltsp image /`
 
 For more information on Sound and Microphone forwarding options in xfreerdp see: https://jphein.com/cloud-computing-with-microphone-redirection-using-ubuntu-18-10-ltsp-thin-clients-and-windows-2016-datacenter-servers/
-
-***
-
-Example RDP using remmina 
-
-`sudo nano /etc/ltsp/remrdp`
-```
-#!/bin/bash
-x-window-manager &
-        xset s off         # don't activate screensaver
-        xset -dpms         # disable DPMS (Energy Star) features.
-        xset s noblank     # don't blank the video device
-        /usr/bin/remmina /etc/ltsp/connect.remmina
-/sbin/poweroff
-```
-
-`sudo nano /etc/ltsp/connect.remmina`
-```
-sample remmina profile
-```
