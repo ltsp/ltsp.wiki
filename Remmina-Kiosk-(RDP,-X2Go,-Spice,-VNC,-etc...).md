@@ -1,5 +1,6 @@
 Work in progress...
-Currently only tested with LightDM.
+Currently only tested with LightDM. I really like this implementation, because it has a nice gui, and you can support all types of desktops with one session. Windows, Linux, MacOS, Android, etc... However, it has some rough edges. Like no multi-monitor support, and an annoying what's new dialog popup. 
+
 ***
 1. Install Remmina using guide here: https://remmina.org/how-to-install-remmina/. Make sure you install the plugins you'll need.
 2. Currently you'll have to make the manual changes in this bug report: https://gitlab.com/Remmina/Remmina/issues/2007
