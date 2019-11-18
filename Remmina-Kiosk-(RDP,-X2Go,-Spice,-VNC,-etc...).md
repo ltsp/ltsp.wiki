@@ -21,7 +21,7 @@ Under the `[clients]` section, set these values:
 PRE_INIT_KIOSK_USER='mkdir -p /run/home && useradd --base-dir=/run/home --comment="kiosk user" --create-home --shell=/bin/bash --system kiosk'
 
 # Copy .remmina files in /etc/ltsp to kiosk home directory:
-POST_INIT_REMMINA_SESSION="mkdir -p /run/home/.local/remmina && cp -r /etc/ltsp/*.remmina /run/home/.local/remmina/ && chown kiosk: /var/run/home/.local/remmina/*"
+POST_INIT_REMMINA_SESSION="mkdir -p /run/home/.local/remmina && cp -r /etc/ltsp/*.remmina /run/home/.local/share/remmina/ && chown kiosk: /var/run/home/.local/share/remmina/*"
 
 # Enable autologin for that user:
 AUTOLOGIN=kiosk
