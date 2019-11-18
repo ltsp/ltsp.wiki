@@ -4,7 +4,7 @@ Currently I've found 5 possible ways:
 
 1. LightDM Remote Session FreeRDP2 (Testing)
 https://github.com/ArcticaProject/lightdm-remote-session-freerdp2
-Installed using `sudo apt install lightdm-remote-session-freerdp2`. You need to install the entire Arctica Greeter. `sudo apt-get install arctica-greeter` Configure the greeter using `sudo nano /etc/lightdm/lightdm.conf.d/90-arctica-greeter.conf`. Remote login does now show up in LightDM. However, I could not find out how to add my server info. Read this doc: https://github.com/ArcticaProject/ArcticaDocs/blob/master/ArcticaGreeter/ArcticaGreeter_RemoteLogon-HowTo.md, but is old.  
+Installed using `sudo apt install lightdm-remote-session-freerdp2`. You need to install the entire Arctica Greeter. `sudo apt-get install arctica-greeter` Configure the greeter using `sudo nano /etc/lightdm/lightdm.conf.d/90-arctica-greeter.conf`. Remote login does now show up in LightDM. However, I could not find out how to add my server info. Read this doc: https://github.com/ArcticaProject/ArcticaDocs/blob/master/ArcticaGreeter/ArcticaGreeter_RemoteLogon-HowTo.md, but is old. Do you need to attach an X2Go broker just for RDP as well?
 
 2. Remmina Kiosk Session (Under construction)
 https://remmina.org/remmina-kiosk-edition/
