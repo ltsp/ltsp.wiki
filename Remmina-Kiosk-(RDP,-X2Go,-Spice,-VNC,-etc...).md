@@ -1,7 +1,7 @@
 Work in progress...
 ***
 
-Example RDP using remmina 
+Example RDP using remmina apt-get install arctica-greeter
 
 `sudo nano /etc/ltsp/remrdp`
 ```
