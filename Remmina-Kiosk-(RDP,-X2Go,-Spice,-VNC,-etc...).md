@@ -106,3 +106,12 @@ sound=local
 ssh_server=
 viewmode=4
 ```
+This will by default pop up with a list of connections. If instead you want it to just automatically connect to a specific one:
+```
+sudo nano -w /usr/bin/remmina-gnome
+```
+change "remmina --kiosk" to:
+```
+remmina --kiosk /etc/ltsp/rdp.remmina
+```
+`sudo ltsp image /`
