@@ -37,7 +37,7 @@ LIGHTDM_CONF='user-session=xfreerdp'
 ##[User]
 ##Language=
 ##XSession=xfreerdp
-GDM3_CONF='XSession=xfreerdp' #Maybe?
+#GDM3_CONF='XSession=xfreerdp' #Maybe?
 
 ```
 Optional: Under [common] section add:
