@@ -12,6 +12,8 @@ This is not working using official remmina PPA for Ubuntu.
 Filed a bug report here: https://gitlab.com/Remmina/Remmina/issues/2007. Manual patch is working now!
 Would need to guest autolog and select the correct session anyway using #2.
 
+Howto here: https://github.com/ltsp/community/wiki/Remmina-Kiosk-(RDP,-X2Go,-Spice,-VNC,-etc...)
+
 3. xfreerdp LTSP kiosk session (Working!)
 https://github.com/ltsp/community/wiki/xfreerdp
 This is working, but requires lightdm, and some custom scripts. Will work for any client. Remmina, vmware, etc... 
