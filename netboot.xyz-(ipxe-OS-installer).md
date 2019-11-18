@@ -13,7 +13,7 @@ nano -w ltsp.ipxe
 ```
 Add under "Other options:"
 ```
-item --key n netboot.xyz          Install an OS using netboot.xyz
+item --key n netboot          Install an OS using netboot.xyz
 ```
 Add before ":memtest"
 ```
