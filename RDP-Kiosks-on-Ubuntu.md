@@ -1,11 +1,11 @@
-I'm trying to present my client with a simple RDP login when the client boots using Ubuntu 19.10 and 18.04. This is close to thin client like behavior. I have set up the Ubuntu server, and Windows VM using these instructions: https://jphein.com/how-to-install-run-windows-2016-server-desktop-experience-under-kvm-on-ubuntu-with-high-performance-networking-hard-drive-and-display-drivers-then-configure-for-remote-desktop-thin-clients-wit/. I'm connecting to a Windows VM, but by installing the xrdp package on the linux server you can also provide a Linux remote desktop experience. 
+I'm trying to present my client with a simple RDP login when the client boots using Ubuntu 19.10. This is close to thin client like behavior. I have set up the Ubuntu server, and Windows VM using these instructions: https://jphein.com/how-to-install-run-windows-2016-server-desktop-experience-under-kvm-on-ubuntu-with-high-performance-networking-hard-drive-and-display-drivers-then-configure-for-remote-desktop-thin-clients-wit/. I'm connecting to a Windows VM, but by installing the xrdp package on the linux server you can also provide a Linux remote desktop experience. 
 
 Currently I've found 5 possible ways:
 
 1. LightDM Remote Session FreeRDP2 (Not working)
 https://github.com/ArcticaProject/lightdm-remote-session-freerdp2
 Installed using `sudo apt install lightdm-remote-session-freerdp2`. Session did not show up in LightDM. Nothing was installed in /usr/share/xsessions. Read this doc: https://github.com/ArcticaProject/ArcticaDocs/blob/master/ArcticaGreeter/ArcticaGreeter_RemoteLogon-HowTo.md
-You need to install the entire Arctica Greeter? And, a X2Go session broker?
+You need to install the entire Arctica Greeter? `apt-get install arctica-greeter` And, a X2Go session broker?
 Would need to guest autolog and select the correct session anyway using #2.
 
 2. Remmina Kiosk Session (Under construction)
