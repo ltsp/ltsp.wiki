@@ -20,16 +20,17 @@ Under the **clients** section, set these values:
 
 ```
 [clients]
-# Specify an /etc/fstab line for NFS home; note this is insecure
-# FSTAB_HOME="server:/home /home nfs defaults,nolock 0 0"
 ##### https://github.com/ltsp/community/issues/47#issuecomment-549017534
 POST_INIT_CREATE_DIRS="
-mount your-server-ip:/home/nfs /mnt
+printf 'Trying to: mount -o vers=3 your-server-ip:/home/nfs /mnt'
+/usr/lib/klibc/bin/nfsmount your-server-ip:/home/nfs /mnt
 mkdir -p /mnt/$MAC_ADDRESS/home/guest
 chown guest:guest /mnt/$MAC_ADDRESS/home/guest
 umount /mnt
 mkdir -p /etc/guest-template
 sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
+/usr/lib/klibc/bin/nfsmount -o nolock your-server-ip:/home/nfs/$MAC_ADDRESS/home /home
+/usr/lib/klibc/bin/nfsmount -o nolock,ro your-server-ip:/home/guest /etc/guest-template
 "
 FSTAB_HOME="your-server-ip:/home/nfs/$MAC_ADDRESS/home /home nfs defaults,nolock 0 0"
 FSTAB_TEMPLATE="your-server-ip:/home/guest /etc/guest-template nfs defaults,nolock,ro 0 0"
