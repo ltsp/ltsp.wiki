@@ -5,7 +5,7 @@ Currently I've found 5 possible ways:
 1. LightDM Remote Session FreeRDP2 (Not working)
 https://github.com/ArcticaProject/lightdm-remote-session-freerdp2
 Installed using `sudo apt install lightdm-remote-session-freerdp2`. Session did not show up in LightDM. Nothing was installed in /usr/share/xsessions. Read this doc: https://github.com/ArcticaProject/ArcticaDocs/blob/master/ArcticaGreeter/ArcticaGreeter_RemoteLogon-HowTo.md
-You need to install the entire Arctica Greeter? `apt-get install arctica-greeter` And, a X2Go session broker?
+You need to install the entire Arctica Greeter? `sudo apt-get install arctica-greeter` And, a X2Go session broker?
 Would need to guest autolog and select the correct session anyway using #2.
 
 2. Remmina Kiosk Session (Under construction)
