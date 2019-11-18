@@ -31,9 +31,6 @@ sed 's|^Exec=|&/etc/ltsp/ltsp-session |' -i /usr/share/xsessions/*.desktop
 /usr/lib/klibc/bin/nfsmount -o nolock 192.168.2.4:/home/nfs/$MAC_ADDRESS/home /home
 /usr/lib/klibc/bin/nfsmount -o nolock,ro 192.168.2.4:/home/guest /etc/guest-template
 "
-# NFS 4.1 FSTAB values:
-#FSTAB_HOME="192.168.2.4:/home/nfs/$MAC_ADDRESS/home /home nfs defaults,nolock,vers=3 0 0"
-#FSTAB_TEMPLATE="192.168.2.4:/home/guest /etc/guest-template nfs defaults,nolock,vers=3,ro 0 0"
 # Autologin on boot and when logging out
 AUTOLOGIN="guest"
 POST_INIT_ENABLE_EPOPTES_CLIENT="systemctl enable --quiet --root=/ --no-reload epoptes-client"
