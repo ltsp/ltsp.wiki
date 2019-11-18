@@ -4,9 +4,7 @@ netboot.xyz is a convenient place to boot into any type of operating system or u
 https://github.com/antonym/netboot.xyz
 
 ```
-sudo -i
-cd /srv/tftp/ltsp
-nano -w ltsp.ipxe
+sudo  nano -w /srv/tftp/ltsp/ltsp.ipxe
 ```
 Add under "Other options:"
 ```
