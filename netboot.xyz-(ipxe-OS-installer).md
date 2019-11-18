@@ -17,3 +17,4 @@ Add before ":memtest"
 :netboot
 chain --autofree https://boot.netboot.xyz
 ```
+This will be deleted every time you run `ltsp ipxe`
