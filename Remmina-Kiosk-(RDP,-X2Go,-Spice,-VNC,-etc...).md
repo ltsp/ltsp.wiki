@@ -106,6 +106,8 @@ sound=local
 ssh_server=
 viewmode=4
 ```
+Add as many .remmina files as yo want in /etc/ltsp/
+
 This will by default pop up with a list of connections. If instead you want it to just automatically connect to a specific one:
 ```
 sudo nano -w /usr/bin/remmina-gnome
