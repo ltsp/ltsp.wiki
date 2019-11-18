@@ -10,8 +10,8 @@ Would need to guest autolog and select the correct session anyway using #2.
 
 2. Remmina Kiosk Session (Under construction)
 https://remmina.org/remmina-kiosk-edition/
-This is not working using official remmina PPA for Ubuntu
-Filed a bug report here: https://gitlab.com/Remmina/Remmina/issues/2007
+This is not working using official remmina PPA for Ubuntu. 
+Filed a bug report here: https://gitlab.com/Remmina/Remmina/issues/2007. Manual patch is working now!
 Would need to guest autolog and select the correct session anyway using #2.
 
 3. xfreerdp LTSP kiosk session (Working!)
