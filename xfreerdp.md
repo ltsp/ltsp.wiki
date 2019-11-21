@@ -1,6 +1,6 @@
 **Remote Desktop Kiosk**
 This requires LightDM. Be sure to install it and configure it as the default DM. 
-GDM3, SDDM and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. I used Ubuntu 19.10 Desktop fresh install, and then followed the LTSP install docs here: https://ltsp.github.io/docs/
+GDM3, SDDM and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. I used Ubuntu 19.10 Desktop fresh install, and then followed the LTSP install docs here: https://ltsp.org/docs/
 
 Install LightDM and update client image
 
@@ -93,7 +93,7 @@ RDP_DOMAIN=""
 WELCOME_TITLE="Welcome"
 WELCOME_WIDTH="600"
 WELCOME_HEIGHT="600"
-WELCOME_URL="https://ltsp.github.io/"
+WELCOME_URL="https://ltsp.org/"
 RDP_OPTIONS="/sound /microphone /rfx /multitransport /network:auto /gfx:AVC444 /f /multimon /cert-ignore /drive:hotplug,* +fonts"
 
 x-window-manager &
