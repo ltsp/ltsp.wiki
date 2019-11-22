@@ -112,8 +112,9 @@ Add as many .remmina files as yo want in /etc/ltsp/
 
 This will by default pop up with a list of connections. 
 ***
-NOTE: This also can be accomplished using the new autostart feature in 1.3.7
+
 If instead you want it to just automatically connect to a specific one:
+NOTE: This also can be accomplished using the new autostart feature in 1.3.7
 ```
 sudo nano -w /usr/bin/remmina-gnome
 ```
