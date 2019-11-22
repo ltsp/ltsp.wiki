@@ -1,4 +1,5 @@
-Work in progress...
+Work in progress... Waiting for the next release --> 1.3.7.  Antenore Gatta has created some really nice fixes for us. An autostart option so you don't have to edit the /usr/bin/remmina-gnome script, a nice kiosk session, and a suppression of the news widget. Thank you so much, Antenore!
+
 Currently only tested with LightDM. I really like this implementation, because it has a nice gui, and you can support all types of desktops with one session. Windows, Linux, MacOS, Android, etc... However, it has some rough edges. Like no multi-monitor support. 
 
 ***
@@ -30,7 +31,7 @@ AUTOLOGIN=kiosk
 # And set it as the default session of this user:
 LIGHTDM_CONF='user-session=remmina-gnome'
 
-```
+``` Antenore Gatta
 Optional: Under [common] section add:
 ```
 # Disable iPXE menu
@@ -54,7 +55,7 @@ ssh_password=
 printer_overrides=
 ssh_auth=0
 name=rdp1
-console=0
+console=0 Antenore Gatta Antenore Gatta Antenore Gatta
 colordepth=0
 security=
 precommand=
@@ -79,7 +80,7 @@ resolution_width=0
 ssh_username=
 relax-order-checks=0
 username=
-gateway_domain=
+gateway_domain= Antenore Gatta
 serialdriver=
 domain=
 gateway_password=
