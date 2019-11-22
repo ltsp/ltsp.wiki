@@ -31,7 +31,7 @@ AUTOLOGIN=kiosk
 # And set it as the default session of this user:
 LIGHTDM_CONF='user-session=remmina-gnome'
 
-``` Antenore Gatta
+``` 
 Optional: Under [common] section add:
 ```
 # Disable iPXE menu
