@@ -1,24 +1,29 @@
 # --CURRENTLY UNDER CONSTRUCTION--
 
 ## Goal
-Set up a virtual machine to test/explore an LTSP setup. These instruction are specific to using VirtualBox as the VM software, Ubuntu 18.04 Desktop as the OS, using the "2-NIC" setup. There are 2 common networking approaches to run LTSP in a classroom, this 2-NIC setup allows for the classroom clients to be isolated from the building's network (the WAN) yet still access its resources.
+Set up a virtual machine to test/explore an LTSP setup on an Ubuntu 18.04 computer. These instruction are specific to using VirtualBox as the VM software, Ubuntu 18.04 Desktop as both the host and guest operating systems and using the "2-NIC" setup. [There are 2 common networking approaches to run LTSP in a classroom, this 2-NIC setup allows for the classroom clients to be isolated from the building's network (the WAN) yet still access its resources.]
 
 ##  Overview
 Directions are provided below this "Overview" section. Basically you will:
-1. Install/Setup VirtualBox
+1. Install/Setup VirtualBox software
 1. Create the initial virtual machine (VM)
 1. Install Ubuntu Desktop
 1. Update VM settings
-1. Convert basic Desktop to also be the LTSP server.
+1. Transform the basic Desktop to also be the LTSP server.
 1. Create a Client VM
 1. Test client
 
 ## Instructions
 ### 1. Setting up VirtualBox
-1. Download and install the VirtualBox software as well as the helper-package: "VB guest addons".
-
+You can install via the Ubuntu repositories, quite adequate for the purposes of this testing:
+```
+sudo apt update
+sudo apt install virtualbox virtualbox-ext-pack
+```
+There are plenty of good pages out there with ample [explanatory text](https://linuxize.com/post/how-to-install-virtualbox-on-ubuntu-18-04/) explaining how to install virtualbox. 
 ### 2. Create (virtual) Teacher Computer
-1.  "Virtual Computer"
+1. Launch VirtualBox (eg with the command: 'virtualbox' or use a launcher)
+1. Click "New" and follow the steps to create the "virtual computer" on which you'll install Ubuntu Desktop 64 -- the teacher computer (which will server as the LTSP server)
 
 ### 3. Install Ubuntu on the Teacher Computer
 1. Download & install Ubuntu Desktop, 18.04, 64 bit OS on this 'new computer' (i.e. virtual machine (VM), aka "teacher computer" or LTSP server).
