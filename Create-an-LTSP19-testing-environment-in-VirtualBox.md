@@ -29,16 +29,36 @@ There are plenty of good pages out there with ample [explanatory text](https://l
 * Set a single network connector to "NAT" (allowing the VM to access the network resources of the host machine). 
 
 ### 3. Install Ubuntu on the virtual Teacher Computer
-1. [Download current iso of 64 bit Ubuntu 18.04, Desktop](http://releases.ubuntu.com/18.04/ubuntu-18.04.3-desktop-amd64.iso).
-1. Install Ubuntu from the iso on your 'new computer' (i.e. virtual machine (VM), aka "teacher computer" or "LTSP server").
+1. [Download current iso of 64 bit Ubuntu 18.04](http://releases.ubuntu.com/18.04/ubuntu-18.04.3-desktop-amd64.iso), Desktop.
+1. Install Ubuntu from the .iso on your 'new computer' (i.e. virtual machine (VM), aka "teacher computer" or "LTSP server").
+1. You may want to add ssh capability to this server at this point: `sudo apt install openssh-server`. 
+1. **Note you will not be able to ssh to the VM directly from the host computer but instead from other computers on the local network. However, by first ssh'ing into another computer, one can then ssh back into the VM.**
+1. Run updates: `sudo apt update && sudo apt dist-upgrade`
+3. Shut down the VM so as to adjust the VirtualBox settings.
 
-### 4. Update the settings on this VM
+### 4. Update the VM's VirtualBox settings & then update the VM's settings
+1. Add another network adapter to this VM: select "Adapter 2" and checked the "enable network adapter.
+1. Attach it to "Internal Network", NOT bridged, otherwise it will offer pxe booting to the external network. 
+1. Start the VM. Open Network Manager, find the new NIC, click on the IPv4 tab and adjust it to the following configuration:
+    DHCP to Manual with Address to 192.186.67.1, Netmask to 255.255.255.0 and Gateway to 0.0.0.0.
+1. As there are currently issues with GNOME desktop (gdk3) and Epoptes, you may want to install and select lightdm: 
+```
+sudo apt install lightdm
+(During installation there's a config question, select, "OK", then select, "lightdm".)
+```
+1. You may want to reboot the VM. It is now ready to install the LTSP software.
 
 ### 5. Transform basic Ubuntu install --> LTSP server
-1.  Boot, run a few commands & convert Teacher computer to work as an LTSP server.
+1. Follow the installation directions on [the LTSP19 Installation page](https://ltsp.org/docs/installation/).
+1. **Note, for "Network Configuration" follow the directions for the dual NIC approach (ltsp dnsmasq --proxy-dhcp=0). This setting prevents peers on the LAN from booting via ltsp19!**
+1. Likewise, as this is a chrootless installation (previously known as: "LTSP-pnp") you'll use this command: `ltsp image /`
 
 ### 6. Create a Client VM to boot from server
-1. This new VM has no storage i.e. it has no hard drive and will serve as a sample client that will boot off of your LTSP server.
+1. Create a new VM. This will be a client computer to boot from the LTSP-server.
+1. This client needs no storage i.e. no hard drive.
+1. Set a single network adapter to "Internal Network (NOT bridged otherwise it will attempt to boot from the WAN instead of the server that we just set up. Tested internet access on the client and that worked.
 
 ### 7. Test new LTSP setup
-1. including internet ("WAN") access.
+1. Start the client computer, and it should just work. 
+1. Log in with an account located on the LTSP server.
+1. Test internet access and it should work.
