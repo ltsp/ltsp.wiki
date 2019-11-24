@@ -1,16 +1,16 @@
 # --CURRENTLY UNDER CONSTRUCTION--
 
 ## Goal
-Set up a virtual machine to test/explore an LTSP setup on an Ubuntu 18.04 computer. These instruction are specific to using VirtualBox as the VM software, Ubuntu 18.04 Desktop as both the host and guest operating systems and using the "2-NIC" setup. [There are 2 common networking approaches to run LTSP in a classroom, this 2-NIC setup allows for the classroom clients to be isolated from the building's network (the WAN) yet still access its resources.]
+Set up a virtual machine to test/explore an LTSP setup on an Ubuntu 18.04 computer. These instruction are specific to using VirtualBox as the VM software, Ubuntu 18.04 Desktop as both the host and guest operating systems and using the "2-NIC" ie "dual-NIC" approach. [There are 2 common networking approaches to run LTSP in a classroom, this 2-NIC setup allows for the classroom clients to be isolated from the building's network (the WAN) yet still access its resources.]
 
 ##  Overview
 Directions are provided below this "Overview" section. Basically you will:
 1. Install/Setup VirtualBox software
 1. Create the initial virtual machine (VM)
-1. Install Ubuntu Desktop [you may want to start [download current iso](http://releases.ubuntu.com/18.04/ubuntu-18.04.3-desktop-amd64.iso) now]
+1. Install Ubuntu Desktop [you may want to start to [download current iso](http://releases.ubuntu.com/18.04/ubuntu-18.04.3-desktop-amd64.iso) now]
 1. Update VM settings
-1. Transform the basic Desktop to also be the LTSP server.
-1. Create a Client VM
+1. Transform the basic Desktop to be the LTSP server.
+1. Create a second VM to serve as a client
 1. Test client
 
 ## Instructions
@@ -20,7 +20,7 @@ You can install via the Ubuntu repositories, adequate for the purposes of this t
 sudo apt update
 sudo apt install virtualbox virtualbox-ext-pack
 ```
-There are plenty of good pages out there with ample [explanatory text](https://linuxize.com/post/how-to-install-virtualbox-on-ubuntu-18-04/) explaining how to install virtualbox. 
+There are plenty of good pages out there with ample [explanatory text](https://linuxize.com/post/how-to-install-virtualbox-on-ubuntu-18-04/) on installing VirtualBox. 
 ### 2. Create (virtual) Teacher Computer
 1. Launch VirtualBox (eg with the command: 'virtualbox' or use a launcher)
 1. Click "New" and follow the steps to create the "virtual computer" on which you'll install Ubuntu Desktop 64 -- the teacher computer (which will server as the LTSP server).
@@ -53,10 +53,10 @@ sudo apt install lightdm
 1. **Note, for "Network Configuration" follow the directions for the dual NIC approach (ltsp dnsmasq --proxy-dhcp=0). This setting prevents peers on the LAN from booting via ltsp19!**
 1. Likewise, as this is a chrootless installation (previously known as: "LTSP-pnp") you'll use this command: `ltsp image /`
 
-### 6. Create a Client VM to boot from server
+### 6. Create a second VM to serve as a Client machine to boot from server
 1. Create a new VM. This will be a client computer to boot from the LTSP-server.
 1. This client needs no storage i.e. no hard drive.
-1. Set a single network adapter to "Internal Network (NOT bridged otherwise it will attempt to boot from the WAN instead of the server that we just set up. Tested internet access on the client and that worked.
+1. Set a single network adapter to "Internal Network" (NOT bridged otherwise it will attempt to boot from the WAN instead of the server that we just set up).
 
 ### 7. Test new LTSP setup
 1. Start the client computer, and it should just work. 
