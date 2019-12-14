@@ -11,7 +11,7 @@ And create the following iPXE entry:
 
 ```shell
 :cdrom
-set cmdline root=/dev/nfs nfsroot=${srv}:/srv/ltsp/${img} netboot=nfs boot=casper
+set cmdline root=/dev/nfs nfsroot=${srv}:/srv/ltsp/${img} netboot=nfs boot=casper ip=dhcp
 kernel /ltsp/${img}/vmlinuz initrd=ltsp.img initrd=initrd.img ${cmdline}
 initrd /ltsp/${img}/initrd.img
 boot || goto failed
