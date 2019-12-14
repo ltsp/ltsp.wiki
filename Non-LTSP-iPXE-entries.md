@@ -1,3 +1,12 @@
+The following non-LTSP related entries can be used in /srv/tftp/ltsp.ipxe.
+Hint, if you want to have a customized ltsp.ipxe and yet to be able to use `ltsp ipxe` in order to update it, you may do:
+
+```shell
+cp /usr/share/ltsp/server/ipxe/ltsp.ipxe /usr/share/ltsp/server/ipxe/ltsp-en.ipxe
+```
+
+After that, ltsp-en.ipxe will be used as the template source for `ltsp ipxe`, so you may put the following entries there. The `-en` part comes from LANGUAGE, use the appropriate one for your locale.
+
 ## Ubuntu isos without LTSP mode:
 To netboot Ubuntu isos without LTSP mode, run the following commands:
 
