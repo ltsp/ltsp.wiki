@@ -16,6 +16,17 @@ passwd
 exit
 ```
 
+Install ltsp packages in the chroot section
+```shell
+chroot focal
+apt install wget
+wget https://ltsp.org/misc/ltsp-ubuntu-ppa-bionic.list -O /etc/apt/sources.list.d/ltsp-ubuntu-ppa-bionic.list
+wget https://ltsp.org/misc/ltsp_ubuntu_ppa.gpg -O /etc/apt/trusted.gpg.d/ltsp_ubuntu_ppa.gpg
+apt update
+apt install --install-recommends ltsp ltsp-binaries dnsmasq nfs-kernel-server openssh-server squashfs-tools ethtool net-tools epoptes
+exit
+```
+
 Then put the following line in /etc/exports.d/local.conf:
 
 ```shell
