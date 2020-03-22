@@ -16,7 +16,7 @@ passwd
 exit
 ```
 
-Install ltsp packages in the chroot section
+Install ltsp packages and a windows manager (XFCE4 in my case) in the chroot section
 ```shell
 chroot focal
 apt install wget
@@ -24,6 +24,7 @@ wget https://ltsp.org/misc/ltsp-ubuntu-ppa-bionic.list -O /etc/apt/sources.list.
 wget https://ltsp.org/misc/ltsp_ubuntu_ppa.gpg -O /etc/apt/trusted.gpg.d/ltsp_ubuntu_ppa.gpg
 apt update
 apt install --install-recommends ltsp ltsp-binaries dnsmasq nfs-kernel-server openssh-server squashfs-tools ethtool net-tools epoptes
+apt install xfce4
 exit
 ```
 
