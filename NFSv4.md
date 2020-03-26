@@ -2,13 +2,13 @@ I didn't find much of a difference in speed by using NFSv4.
 
 ## Configure
 
-To mount /home as NFSv4 you don't need to change much just the following;
+To mount /home as NFSv4.2 you don't need to change much just the following;
 
     ltsp nfs --nfs-home=1
 
 Change /etc/ltsp/ltsp.conf to
 
-    FSTAB_HOME="server:/home /home nfs4 defaults,nolock 0 0"
+    FSTAB_HOME="server:/home /home nfs4 nfsvers=4.2,defaults,nolock 0 0"
 
 ## Checking
 
