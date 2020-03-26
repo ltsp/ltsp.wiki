@@ -1,5 +1,3 @@
-# NFSv4
-
 I didn't find much of a difference in speed by using NFSv4.
 
 ## Configure
