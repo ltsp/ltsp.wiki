@@ -1,4 +1,4 @@
-I didn't find much of a difference in speed by using NFSv4.
+I didn't find much of a difference in speed by using NFSv4.2. I also tried playing with rsize & wsize but there was no difference so I've left those as the default of 1MB.
 
 ## Configure
 
