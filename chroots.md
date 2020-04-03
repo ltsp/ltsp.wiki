@@ -28,7 +28,7 @@ apt install xfce4
 exit
 ```
 
-Then put the following line in /etc/exports.d/local.conf:
+Then put the following line in /etc/exports.d/local.exports:
 
 ```shell
 /srv/ltsp/focal	*(rw,async,crossmnt,no_subtree_check,no_root_squash,insecure)
