@@ -12,6 +12,8 @@ LTSP default configuration gives access to the iPXE shell to your user in the sa
 
 By default, LTSP uses SSHFS for the users'homes. **Be aware that all LTSP users have a ssh access to the LTSP server.** This is not a security vulnerability _per se_. However, a malevolent user could abuse the server resources and / or attempt to get a root access via privilege escalation.
 
+See also [Restrict ssh usage](https://github.com/ltsp/community/issues/116).
+
 ### TFTP
 
 LTSP uses dnsmasq as TFTP server. Although it's possible to use another TFTP server, dnsmasq has the advantage of protecting against TFTP uploads as it only provides read-only access (see `man dnsmasq`). For example, `tftpd-hpa` allows overriding a file on the TFTP server if it is world writable (`-rw-rw-rw`). If you don't need the DNS and (proxy)DHCP capabilities of dnsmasq, see [man ltsp dnsmasq](https://ltsp.org/man/ltsp-dnsmasq/).
