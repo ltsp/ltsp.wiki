@@ -100,8 +100,11 @@ x-window-manager &
         xset s off         # don't activate screensaver
         xset -dpms         # disable DPMS (Energy Star) features.
         xset s noblank     # don't blank the video device
-        zenity --text-info --title=$WELCOME_TITLE --width=$WELCOME_WIDTH --height=$WELCOME_HEIGHT  --html --url=$WELCOME_URL
-        /usr/bin/xfreerdp /v:$RDP_SERVER /d:$RDP_DOMAIN $RDP_OPTIONS \
+        zenity --text-info --ok-label "OK" --cancel-label "Xterm" --title=$WELCOME_TITLE --width=$WELCOME_WIDTH --height=$WELCOME_HEIGHT  --html --url=$WELCOME_URL
+        if [[ $? -eq 1 ]]; then
+		xterm
+	else
+		/usr/bin/xfreerdp /v:$RDP_SERVER /d:$RDP_DOMAIN $RDP_OPTIONS \
 /u:$(zenity \
 --entry \
 --title="Username" \
@@ -110,8 +113,9 @@ x-window-manager &
 --entry \
 --title="Passphrase" \
 --text="Please enter your _passphrase:" \
---hide-text) \
-#/sbin/poweroff
+--hide-text)
+	fi
+
 ```
 `sudo chmod +x /etc/ltsp/xrdp`
 
