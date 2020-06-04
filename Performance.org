@@ -17,7 +17,7 @@ The Server runs Debian Buster has a 10Gbit/s link to a HP Procurve Managed Switc
 
 ** Compression & Copying to RAM tests
 
-    Test performance blank screen on login
+    Test performance after grub and kernel messages there is a blank screen, these measurements are taken from the time the blank screen appears till the time I'm at the GUI login screen.
     |                                           | Time   |
     |-------------------------------------------+--------|
     | LTSP 20.3                                 | 33s    |
