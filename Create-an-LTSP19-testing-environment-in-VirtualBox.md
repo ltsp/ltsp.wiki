@@ -57,7 +57,7 @@ sudo apt install lightdm
 1. Set a single network adapter to "Internal Network" (NOT bridged otherwise it will attempt to boot from the WAN instead of the server that we just set up).
 1. Enable "Network" in "Settings > System > Motherboard > Boot Order" and move it to the top of the list.
 
-If VirtualBox fails to boot, try mounting the iPXE ISO as an optical medium, as described in [Netboot clients](﻿﻿https://ltsp.org/docs/netboot-clients/).
+If VirtualBox fails to boot, try mounting the iPXE ISO as an optical medium, as described in [Netboot Clients](https://ltsp.org/docs/netboot-clients/) .
 
 ### 7. Test new LTSP setup
 1. Start the client computer, and it should just work. 
