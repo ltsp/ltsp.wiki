@@ -26,6 +26,11 @@ initrd /ltsp/${img}/initrd.img
 boot || goto failed
 ```
 
+Update ipxe
+```
+ltsp ipxe
+```
+
 For better NFS speed you may also run `systemctl edit nfs-kernel-server` on the server, and add:
 
 ```shell
