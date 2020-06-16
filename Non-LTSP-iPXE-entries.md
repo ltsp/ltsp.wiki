@@ -16,7 +16,7 @@ mount -o loop,ro ubuntu-12.04.5-desktop-i386.iso /srv/ltsp/cdrom
 ltsp kernel cdrom
 ```
 
-And create the following iPXE entry to /srv/tftp/ltsp/ltsp.ipxe:
+And create the following iPXE entry to /usr/share/ltsp/server/ipxe/ltsp-en.ipxe:
 
 ```shell
 :cdrom
