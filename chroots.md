@@ -20,8 +20,8 @@ Install ltsp packages and a windows manager (XFCE4 in my case) in the chroot sec
 ```shell
 chroot focal
 apt install wget
-wget https://ltsp.org/misc/ltsp-ubuntu-ppa-bionic.list -O /etc/apt/sources.list.d/ltsp-ubuntu-ppa-bionic.list
-wget https://ltsp.org/misc/ltsp_ubuntu_ppa.gpg -O /etc/apt/trusted.gpg.d/ltsp_ubuntu_ppa.gpg
+add-apt-repository ppa:ltsp
+add-apt-repository universe
 apt update
 apt install --install-recommends ltsp
 apt install xfce4
