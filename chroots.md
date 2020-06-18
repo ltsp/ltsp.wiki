@@ -19,7 +19,7 @@ exit
 Install ltsp packages and a windows manager (XFCE4 in my case) in the chroot section
 ```shell
 chroot focal
-apt install wget
+apt install software-properties-common
 add-apt-repository ppa:ltsp
 add-apt-repository universe
 apt update
