@@ -39,17 +39,23 @@ There are plenty of good pages out there with ample [explanatory text](https://l
 1. Attach it to "Internal Network", NOT bridged, otherwise it will offer pxe booting to the external network. 
 1. Start the VM. Open Network Manager, find the new NIC, click on the IPv4 tab and adjust it to the following configuration:
     DHCP to Manual with Address to 192.168.67.1, Netmask to 255.255.255.0 and leave the Gateway empty. (Entering 0.0.0.0 will not work.)
-1. As there are currently issues with GNOME desktop (gdk3) and Epoptes, you may want to install and select lightdm: 
+1. You may want to reboot the VM. It is now ready to install the LTSP software.
+
+In the past there were issues with GNOME desktop (gdk3) and Epoptes, you may want to install and select lightdm: 
 ```
 sudo apt install lightdm
 (During installation there's a config question, select, "OK", then select, "lightdm".)
 ```
-1. You may want to reboot the VM. It is now ready to install the LTSP software.
 
 ### 5. Transform basic Ubuntu install --> LTSP server
 1. Follow the installation directions on [the LTSP19 Installation page](https://ltsp.org/docs/installation/).
 1. **Note, for "Network Configuration" follow the directions for the dual NIC approach (ltsp dnsmasq --proxy-dhcp=0). This setting prevents peers on the LAN from booting via ltsp19!**
+1. Copy the example ltsp.conf:  `cp /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/` and make sure it has `NAT=1` under the [server] section.
+  
+
 1. Likewise, as this is a chrootless installation (previously known as: "LTSP-pnp") you'll use this command: `ltsp image /`
+
+
 
 ### 6. Create a second VM to serve as a Client machine to boot from server
 1. Create a new VM. This will be a client computer to boot from the LTSP-server.
