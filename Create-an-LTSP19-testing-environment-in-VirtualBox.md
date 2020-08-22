@@ -38,7 +38,7 @@ There are plenty of good pages out there with ample [explanatory text](https://l
 1. Add another network adapter to this VM: select "Adapter 2" and checked the "enable network adapter.
 1. Attach it to "Internal Network", NOT bridged, otherwise it will offer pxe booting to the external network. 
 1. Start the VM. Open Network Manager, find the new NIC, click on the IPv4 tab and adjust it to the following configuration:
-    DHCP to Manual with Address to 192.186.67.1, Netmask to 255.255.255.0 and Gateway to 0.0.0.0.
+    DHCP to Manual with Address to 192.168.67.1, Netmask to 255.255.255.0 and leave the Gateway empty. (Entering 0.0.0.0 will not work.)
 1. As there are currently issues with GNOME desktop (gdk3) and Epoptes, you may want to install and select lightdm: 
 ```
 sudo apt install lightdm
