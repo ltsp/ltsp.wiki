@@ -17,6 +17,9 @@ install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.con
 Now edit `/etc/ltsp/ltsp.conf` and add the following lines to the client section:
 
 ```text
+[server]
+HOME_DIR=/home/nfs
+
 [clients]
 FSTAB_NFS="SERVER_IP:/home/nfs /home nfs defaults,nolock 0 0"
 AUTOLOGIN="ltsp/guest"
