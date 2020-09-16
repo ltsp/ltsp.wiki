@@ -33,9 +33,10 @@ to prevent the service from starting if requested by another service.
 Before we install the packages required for LTSP, first we will remove the Ubuntu server packages we don't want:
 
 ```
-$ sudo apt remove bcache-tools btrfs-progs cloud-guest-utils cloud-initramfs-copymods cloud-initramfs-dyn-netconf xfsprogs lxd-agent-loader open-iscsi open-vm-tools snapd
+$ sudo apt remove bcache-tools btrfs-progs cloud-guest-utils cloud-initramfs-copymods cloud-initramfs-dyn-netconf xfsprogs lxd-agent-loader open-iscsi open-vm-tools
 ```
 
+snapd is tricker to remove, [see this guide for instructions.](https://github.com/ltsp/community/wiki/Performance)
 
 ## Install packages required for a LTSP Ubuntu desktop
 
