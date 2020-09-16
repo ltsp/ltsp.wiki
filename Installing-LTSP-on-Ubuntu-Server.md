@@ -8,7 +8,7 @@ We want to use mdadm software RAID and LVM volume management for the system disk
 
 Our current LTSP server was installed using Dell PERC hardware RAID 1 for the system disks which has the drawbacks of tieing those disks to that controller type/model but more significantly it fails to boot from the second disk when you remove the first. These won't be issues using mdadm software RAID, disabling any hardware RAID.
 
-After installing US, booting up and doing the updates you'll want to fix 'A start job is running for wait for network to be configured'. 
+After installing Ubuntu Server (there are plenty of guides that cover installing with mdadm and LVM), booting up and doing the updates you'll want to fix the **A start job is running for wait for network to be configured** issue. 
 
 ## Fixing Ubuntu Server's boot time
 
@@ -39,7 +39,7 @@ $ sudo apt remove bcache-tools btrfs-progs cloud-guest-utils cloud-initramfs-cop
 
 ## Install packages required for a LTSP Ubuntu desktop
 
-This is quite a long list of packages for the production image but you can install enough to get a basic desktop with something like:
+We have a long list of packages required for our production LTSP image but you can install enough to get a basic desktop with something like:
 
 ```
 $ sudo apt install nvidia-driver-440 mate-desktop-environment mate-tweak
