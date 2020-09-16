@@ -46,3 +46,5 @@ $ sudo apt install nvidia-driver-440 mate-desktop-environment mate-tweak
 ```
 
 Add ubuntu-desktop for the standard Ubuntu GNOME 3 desktop and/or xubuntu-desktop for the XFCE desktop.
+
+After installing at least one desktop environment, the nvidia driver (if required) and any other needed software you should reboot your LTSP server and test logging in before following the LTSP installation instructions.
