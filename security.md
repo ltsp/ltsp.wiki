@@ -28,6 +28,8 @@ POST_IPXE_HIDE_CONFIG="sed '/--key c/d' -i /srv/tftp/ltsp/ltsp.ipxe"
 POST_IPXE_HIDE_SHELL="sed '/--key s/d' -i /srv/tftp/ltsp/ltsp.ipxe"
 ```
 
+Then run `sudo ltsp ipxe` to apply the changes.
+
 ### Restrict SSH access
 
 See [Restrict ssh usage](https://github.com/ltsp/community/issues/116).
