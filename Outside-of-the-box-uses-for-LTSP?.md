@@ -7,8 +7,11 @@ You can do an entire debootstrap installation from inside of a booted LTSP clien
 Previously it was nice to have PXE installers on the network. This was getting cumbersome because admittedly I'm having having difficulty figuring out iPXE. This old dog isn't learning new tricks to easy. Not much success and after awhile there had to be another way. Enter root access in the client.
 
 Step 1 - Add your user to the client chroot. This is necessary because you need to have root / sudo access to do the above.
+
 Step 2 - After adding your user you will need to manually add this user to the sudo group. Edit /etc/group inside the chroot and add your chroot created user to the sudo group.
+
 Step 3 - Install packages. In this case debootstrap to the chroot.
+
 Step 4 - Update image, ipxe, initrd and load your client.
 
 When all is done you have a user in the client with sudo access. This has allowed me to debootstrap to an ssd installed into the client. There are probably plenty of other uses for giving yourself a user with root / sudo.
