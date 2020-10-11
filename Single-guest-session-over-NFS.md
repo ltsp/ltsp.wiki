@@ -16,7 +16,7 @@ To install LTSP [visit the installation docs](https://ltsp.org/docs/installation
 ## ltsp.conf
 Run this to create a .conf file: `install -m 0660 -g sudo /usr/share/ltsp/common/ltsp/ltsp.conf /etc/ltsp/ltsp.conf`
 
-Under the **clients** section, set these values:
+Under the **clients** section, set these value with the ip addresses you use:
 
 ```
 # FSTAB_HOME="server:/home /home nfs defaults,nolock 0 0"
