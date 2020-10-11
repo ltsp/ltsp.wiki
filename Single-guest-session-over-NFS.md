@@ -40,7 +40,7 @@ RELOGIN_TIMEOUT=4
 # DP-1 output doesn't work without this:
 POST_INIT_ENABLE_DP1="echo on > /sys/class/drm/card0-DP-1/status"
 # CRONTAB reboots the client at 21:30
-CRONTAB_x=“30 21 * * * reboot”
+CRONTAB_x="30 21 * * * reboot"
 
 ```
 
