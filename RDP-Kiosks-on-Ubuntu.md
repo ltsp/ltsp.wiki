@@ -11,16 +11,16 @@ https://remmina.org/remmina-kiosk-edition/
 This is not working using official remmina PPA for Ubuntu. 
 Filed a bug report here: https://gitlab.com/Remmina/Remmina/issues/2007. Manual patch is working now!
 Would need to guest autolog and select the correct session anyway using #2.
-Howto here: https://github.com/ltsp/community/wiki/Remmina-Kiosk-(RDP,-Spice,-&-VNC)
+Howto here: https://github.com/ltsp/ltsp/wiki/Remmina-Kiosk-(RDP,-Spice,-&-VNC)
 
 3. xfreerdp LTSP kiosk session (Working!)
-https://github.com/ltsp/community/wiki/xfreerdp
+https://github.com/ltsp/ltsp/wiki/xfreerdp
 This is working, but requires lightdm, and some custom scripts. Will work for any client. Remmina, vmware, etc... 
 
 4. ltsp single guest session copied with xfreerdp desktop shortcut (Working!)
-https://github.com/ltsp/community/wiki/Single-guest-session-over-NFS
+https://github.com/ltsp/ltsp/wiki/Single-guest-session-over-NFS
 This requires LightDM.
 Presents the user with a full featured desktop with a shortcut of the xfreerdp client. Allows you to customize the desktop easily.  
 
 5. ltsp multiple unique guest sessions (Working!)
-https://github.com/ltsp/community/wiki/Guest-session
+https://github.com/ltsp/ltsp/wiki/Guest-session
