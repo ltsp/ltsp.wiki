@@ -43,10 +43,10 @@ You may want to run a software firewall on your LTSP server to enhance security 
 53/udp           # DNS
 67/udp           # DHCP - needed even if you're using an external DHCP server
 69/udp           # TFTP
-111/tcp          # NFS - needed for new LTSP
-111/udp          # NFS - needed for new LTSP
-2049/tcp         # NFS - needed for new LTSP
-2049/udp         # NFS - needed for new LTSP
+111/tcp          # NFS - needed to share the system files under newer LTSP versions
+111/udp          # NFS 
+2049/tcp         # NFS 
+2049/udp         # NFS
 4011/udp         # Proxy DHCP. Needs to be open even if using external DHCP server
 9571/tcp         # inetd - only for Ubuntu 16.04, not needed under Ubuntu 20.04
 10809/tcp        # NBD - Network Block Device, shares the system files under older LTSP5
