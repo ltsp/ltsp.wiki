@@ -33,3 +33,7 @@ Then run `sudo ltsp ipxe` to apply the changes.
 ### Restrict SSH access
 
 See [Restrict ssh usage](https://github.com/ltsp/community/issues/116).
+
+### Configure a firewall for a LTSP server
+
+You may want to run a software firewall on your LTSP server to enhance security and use apps such as fail2ban which require a local software firewall to be enabled.
