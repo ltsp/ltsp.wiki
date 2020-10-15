@@ -38,6 +38,7 @@ See [Restrict ssh usage](https://github.com/ltsp/community/issues/116).
 
 You may want to run a software firewall on your LTSP server to enhance security and use apps such as fail2ban which require a local software firewall to be enabled. The exact set of ports required varies depending upon the distro you are using, the services required (for example, you may also need samba and CUPS etc) as well as the version of LTSP you are using but opening the following ports should at least allow clients to boot:
 
+```
 22/tcp           # SSH and SSHFS to share home dirs
 53/udp           # DNS
 67/udp           # DHCP - needed even if you're using an external DHCP server
@@ -50,3 +51,4 @@ You may want to run a software firewall on your LTSP server to enhance security 
 9571/tcp         # inetd - only for Ubuntu 16.04, not needed under Ubuntu 20.04
 10809/tcp        # NBD - Network Block Device, shares the system files under older LTSP5
 32768:60999/tcp  # The ephemeral port range needs to be opened
+```
