@@ -36,7 +36,7 @@ See [Restrict ssh usage](https://github.com/ltsp/community/issues/116).
 
 ### Configure a firewall for a LTSP server
 
-You may want to run a software firewall on your LTSP server to enhance security and use apps such as fail2ban which require a local software firewall to be enabled. The exact set of ports required varies depending upon the distro you are using, the services required (for example, you may also need samba and CUPS etc) as well as the version of LTSP you are using but opening the following ports should at least allow clients to boot:
+You may want to run a software firewall on your LTSP server to enhance security and use apps such as fail2ban which require a local software firewall to be enabled. The exact set of ports required varies depending upon the distro you are using, the services required (you may also need samba and CUPS etc) as well as the version of LTSP you are using but opening the following ports should at least allow clients to PXE boot from your LTSP server:
 
 ```
 22/tcp           # SSH and SSHFS to share home dirs
