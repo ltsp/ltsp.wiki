@@ -42,4 +42,4 @@ Or, alternatively, you may add the following parameters in iPXE:
 - For Ubuntu <= 12.04: NFSOPTS="-o rsize=32768,wsize=32768"
 - For Ubuntu >= 14.04: NFSOPTS="rsize=32768,wsize=32768"
 
-Note that some Ubuntu 18.04 versions were affected by [this bug](https://bugs.launchpad.net/ubuntu/+source/systemd/+bug/1755863) and end up in recovery console; see my comment there to overcome this.
+Note that some Ubuntu 18.04 versions were affected by [this bug](https://bugs.launchpad.net/ubuntu/+source/systemd/+bug/1755863) and end up in recovery console; see [my comment](https://bugs.launchpad.net/ubuntu/+source/systemd/+bug/1755863/comments/53) there to overcome this.
