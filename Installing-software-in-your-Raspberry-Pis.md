@@ -38,7 +38,7 @@ Going back and forth from NFS_RW to LTSP mode is a little messy, but fortunately
 
 It turns out that there is an option for `ltsp.conf` which makes possible to set one or more RPi as _administrative_, so they are able to modify the system and keep the changes in `/srv/ltsp/raspios`, so subsequent boots will enjoy the new software or configuration.
 
-This option is not documented at [the ltsp.conf page at ltsp.org](https://ltsp.org/man/ltsp.conf/), but fortunately some time ago the main developer answered that by IRC [here](https://irclogs.ltsp.org/?d=2020-03-03) and [here](https://irclogs.ltsp.org/?d=2021-03-18) and [here](https://irclogs.ltsp.org/?d=2021-03-19)
+This option is not documented at [the ltsp.conf page at ltsp.org](https://ltsp.org/man/ltsp.conf/), but fortunately some time ago the main developer answered that by IRC [here](https://irclogs.ltsp.org/?d=2021-03-18) and [here](https://irclogs.ltsp.org/?d=2021-03-19) and [**mostly here**](https://irclogs.ltsp.org/?d=2020-03-03)
 
 The option is called `ADMINISTRATIVE_CLIENT` and if set to 1 in `ltsp.conf` enables administrative clients (i.e. clients with, say so, _root abilities_). This can be achieved in two different ways
 
