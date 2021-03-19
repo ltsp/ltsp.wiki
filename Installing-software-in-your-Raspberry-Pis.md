@@ -65,7 +65,7 @@ In this case *all the newly booted RPi will be _administrative_*, what is not de
 #### Finishing it all
 
 Just remember to 
-`ltsp image` whenever you make any changes to the raspios software
+`ltsp image` whenever you make any changes to the raspios software and/or
 `ltsp initrd` whenever you mess with users in the server.
 
 ### *Thanks @alkisg for your kind support*
