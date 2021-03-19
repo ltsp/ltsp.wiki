@@ -62,7 +62,7 @@ ADMINISTRATIVE_CLIENT=1
 ```
 In this case *all the newly booted RPi will be _administrative_*, what is not desirable, but the advantage is that when you set it, the next booted RPi would behave as administrative and you can just comment the `ADMINISTRATIVE_CLIENT` line to return to the normal status, and ther is no need for tracking RPi MAC adresses at all.
 
-####Finishing it all
+#### Finishing it all
 
 Just remember to 
 `ltsp image` whenever you make any changes to the raspios software
