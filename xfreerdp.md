@@ -22,7 +22,7 @@ PRE_INIT_KIOSK_USER='mkdir -p /run/home && useradd --base-dir=/run/home --commen
 # Enable autologin for that user:
 AUTOLOGIN=kiosk
 
-# If autologin doesn't works with UBUNTU >= 20.04 ( https://github.com/ltsp/ltsp/discussions/281 ) try add this
+# If autologin doesn't work with UBUNTU >= 20.04 ( https://github.com/ltsp/ltsp/discussions/281 ) try add this
 RELOGIN=0
 
 # Create an appropriate session in /etc/ltsp, then symlink it:
