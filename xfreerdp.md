@@ -129,3 +129,19 @@ x-window-manager &
 `sudo apt install freerdp2-x11 zenity && sudo ltsp image /`
 
 For more information on Sound and Microphone forwarding options in xfreerdp see: https://jphein.com/cloud-computing-with-microphone-redirection-using-ubuntu-18-10-ltsp-thin-clients-and-windows-2016-datacenter-servers/
+
+`You could select the RDP_SERVER by client ip address in /etc/ltsp/xrdp` 
+```
+LOCAL_IP=$( ifconfig | sed -En 's/127.0.0.1//;s/.*inet (addr:)?(([0-9]*\.){3}[0-9]*).*/\2/p' )
+
+case $LOCAL_IP in
+    "10.0.0.100")
+        RDP_SERVER="10.0.0.1"
+        ;;
+    "10.0.0.101")
+        RDP_SERVER="10.0.0.2"
+        ;;
+    *)
+        RDP_SERVER="10.0.0.1"
+        ;;
+esac
