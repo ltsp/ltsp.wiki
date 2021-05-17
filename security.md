@@ -32,7 +32,7 @@ Then run `sudo ltsp ipxe` to apply the changes.
 
 ### Restrict SSH access
 
-See [Restrict ssh usage](https://github.com/ltsp/community/issues/116).
+See [Restrict ssh usage](https://github.com/ltsp/ltsp/issues/128).
 
 ### Configure a firewall for a LTSP server
 
