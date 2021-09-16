@@ -1,6 +1,6 @@
 **Remote Desktop Kiosk**
 This requires LightDM. Be sure to install it and configure it as the default DM. 
-GDM3, SDDM and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. I used Ubuntu 19.10 Desktop fresh install, and then followed the LTSP install docs here: https://ltsp.org/docs/
+GDM3, SDDM and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. I used Ubuntu 21.04 Desktop fresh install, and then followed the LTSP install docs here: https://ltsp.org/docs/
 
 Install LightDM and update client image
 
@@ -105,7 +105,7 @@ x-window-manager &
         xset s noblank     # don't blank the video device
         zenity --text-info --ok-label "OK" --cancel-label "Xterm" --title=$WELCOME_TITLE --width=$WELCOME_WIDTH --height=$WELCOME_HEIGHT  --html --url=$WELCOME_URL
         if [[ $? -eq 1 ]]; then
-		xterm
+		xterm && $0
 	else
 		/usr/bin/xfreerdp /v:$RDP_SERVER /d:$RDP_DOMAIN $RDP_OPTIONS \
 /u:$(zenity \
@@ -118,19 +118,27 @@ x-window-manager &
 --text="Please enter your _passphrase:" \
 --hide-text)
 	fi
+$0
 
 ```
 `sudo chmod +x /etc/ltsp/xrdp`
 
 `sudo ltsp initrd`
 
-#Install freerdp2 and zenity if you don't have them
+#Install freerdp2, mutter and zenity if you don't have them
 
-`sudo apt install freerdp2-x11 zenity && sudo ltsp image /`
+`sudo apt install freerdp2-x11 zenity mutter && sudo ltsp image /`
+
+You may want to install the freerdp-nightly for the most recent improvements:
+Add the following entry to a sources list:
+`deb http://pub.freerdp.com/repositories/deb/hirsute/ freerdp-nightly main`
+The package is called freerdp-nightly and binaries and libraries are installed to /opt/freerdp-nightly/
+To get they apt key:
+`wget -O - http://pub.freerdp.com/repositories/ADD6BF6D97CE5D8D.asc | sudo apt-key add -`
 
 For more information on Sound and Microphone forwarding options in xfreerdp see: https://jphein.com/cloud-computing-with-microphone-redirection-using-ubuntu-18-10-ltsp-thin-clients-and-windows-2016-datacenter-servers/
 
-`You could select the RDP_SERVER by client ip address in /etc/ltsp/xrdp` 
+You could select the RDP_SERVER by client ip address in /etc/ltsp/xrdp
 ```
 LOCAL_IP=$( ifconfig | sed -En 's/127.0.0.1//;s/.*inet (addr:)?(([0-9]*\.){3}[0-9]*).*/\2/p' )
 
@@ -145,3 +153,17 @@ case $LOCAL_IP in
         RDP_SERVER="10.0.0.1"
         ;;
 esac
+```
+
+You might get this rsync error:
+https://github.com/ltsp/ltsp/issues/450
+...
+If anyone wants to try out LTSP in Ubuntu 21.04, they'll need these lines in ltsp.conf:
+```
+#Under [clients]
+# Work around LTSP issue #388
+PRE_INITRD_BOTTOM_RSYNC='chroot() { re mount --bind /proc "$1/proc"; re /bin/chroot "$@"; re umount "$1/proc"; }'
+# Work around LTSP issue #450
+PAM_AUTH_TYPE=Primary
+
+```
