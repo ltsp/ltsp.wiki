@@ -2,9 +2,9 @@
 This requires LightDM. Be sure to install it and configure it as the default DM. 
 GDM3, SDDM and NODM are a work in progress. There are slightly different configs for Gnome2 and Gnome3. I used Ubuntu 21.04 Desktop fresh install, and then followed the LTSP install docs here: https://ltsp.org/docs/
 
-Install LightDM and update client image
+Install LightDM 
 
-`sudo apt install lightdm && sudo ltsp image /`
+`sudo apt install lightdm`
   
 Install default ltsp.conf
 
