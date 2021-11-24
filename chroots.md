@@ -1,5 +1,7 @@
 # Chroots
 
+The primary LTSP developer recommends admins use raw VM disk images instead of using chroots as the basis for creating LTSP images because there are known issues with installing certain packages when apt and dpkg are run in a chroot.
+
 The older LTSP 5 had a tool called `ltsp-build-client` that administrators could use to create chroots, and another tool called `ltsp-chroot` to manage them.
 
 The new LTSP doesn't provide them anymore, as nowadays numerous alternatives to manage chroots exist.
