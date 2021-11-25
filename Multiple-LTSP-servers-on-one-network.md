@@ -49,4 +49,4 @@ dhcp-hostsfile=/etc/dnsmasq.d/dhcp-hosts
 dhcp-ignore=tag:lab1
 ```
 
-Note the exclamation mark, ie denial, before lab1 is missing so instead of ignoring (dhcp-ignore) clients that are NOT in lab1, it now ignores clients in lab1. With this configuration, all clients except lab1 will start from the second LTSP server.
+Note the exclamation mark (negation) before lab1 is missing so instead of ignoring (dhcp-ignore) clients that are NOT in lab1, it now ignores clients in lab1. With this configuration, all clients except lab1 will start from the second LTSP server.
