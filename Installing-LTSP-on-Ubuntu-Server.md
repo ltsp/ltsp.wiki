@@ -4,11 +4,11 @@
 
 We are going to use **Ubuntu Server 20.04** as the base OS for our new LTSP (Linux Terminal Server Project) server. 20.04 is currently the latest Ubuntu LTS release, supported until at least 2025. I used the server version because the installer has more disk options than the desktop versions of Ubuntu. 
 
-We want to use **mdadm** software RAID and **LVM** volume management for the system disks which gives us more options if we want to adjust the system disks later. Ubuntu Server makes installing Ubuntu with these features much easier. Our plan is to have 2x NVME SSDs using mdadm RAID 1 for the OS disks and then a ZFS RAIDZ2 array of SSDs for the /home directories, but I've yet to look into the ZFS/NFS bit.
+We opted to use **mdadm** software RAID 10 formatted as XFS with no LVM for our system disks. Ubuntu Server makes installing Ubuntu with a mdadm software RAID disk configuration much easier.
 
-Our current LTSP server was installed using Dell PERC hardware RAID 1 for the system disks which has the drawbacks of tieing those disks to that controller type/model but more significantly it fails to boot from the second disk when you remove the first. These won't be issues using mdadm software RAID and disabling any hardware RAID.
+Our current LTSP server was installed using Dell PERC hardware RAID 1 for the system disks which has the drawbacks of tying those disks to that controller type/model but more significantly it fails to boot from the second disk when you remove the first. These won't be issues using mdadm software RAID and disabling any hardware RAID.
 
-After installing Ubuntu Server (there are plenty of guides that cover installing US with mdadm and LVM), booting up and doing the updates you'll want to fix the **A start job is running for wait for network to be configured** issue. 
+After installing Ubuntu Server, booting up and doing the updates you may need to fix the **A start job is running for wait for network to be configured** boot notification.
 
 ## Fixing Ubuntu Server's boot time
 
