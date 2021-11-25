@@ -16,7 +16,7 @@ sudo chgrp sudo local.conf dhcp-hosts/lab1.csv
 pluma local.conf dhcp-hosts/lab1.csv
 ```
 
-In /etc/dnsmasq.d/local.conf, enter the following:
+In `/etc/dnsmasq.d/local.conf`, enter the following:
 
 ```
 dhcp-hostsfile=/etc/dnsmasq.d/dhcp-hosts
@@ -30,9 +30,9 @@ In `/etc/dnsmasq.d/dhcp-hosts/lab1.csv`, add a line for each client including it
 08:00:27:29:13:02,set:lab1,pc02
 ```
 
-You can see the MAC addresses for clients within Epoptes by right-clicking on a client and choosing `Information`.
+You can see the MAC addresses for clients within Epoptes by right-clicking on a client and choosing **Information**.
 
-Finally, restart the dnsmasq service with the command:
+Finally, restart the `dnsmasq` service with the command:
 
 ```
 sudo systemctl restart dnsmasq
@@ -42,7 +42,7 @@ sudo systemctl restart dnsmasq
 
 You would configure the second server using the above process but adjust the name of the lab to distinguish it from the other LTSP server and ensure that there are no conflicting MAC addresses with those assigned to other LTSP servers on the network.
 
-Instead of creating a lab2.csv file, you can copy the `dhcp-hosts/lab1.csv` and put the following in `/etc/dnsmasq.d/local.conf`:
+Instead of creating a `lab2.csv` file, you can copy the `dhcp-hosts/lab1.csv` and put the following in `/etc/dnsmasq.d/local.conf`:
 
 ```
 dhcp-hostsfile=/etc/dnsmasq.d/dhcp-hosts
