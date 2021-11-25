@@ -2,7 +2,7 @@
 
 This guide describes how to configure multiple LTSP servers to operate co-operatively on the same subnet. You may want to do this to configure an LTSP server per lab (thus allowing multiple epoptes admins) or you may be testing a new LTSP server before bringing it into production use.
 
-When you have two or more LTSP servers sharing the same subnet then the LTSP clients will start randomly from whichever server responds first. This can lead to clients being assigned to the wrong epoptes administrator. To prevent this we need to define which client belongs to which server, based on their MAC address, following the procedure below:
+When you have two or more LTSP servers sharing the same subnet then the LTSP clients will start randomly from whichever server responds first. This can lead to clients being assigned to the wrong LTSP server / epoptes administrator. To prevent this we need to define which client belongs to which server, based on their MAC address, following the procedure below:
 
 ## Configuring the first LTSP server
 
