@@ -33,7 +33,7 @@ to prevent the service from starting if requested by another service.
 Before we install the packages required for LTSP, first we will remove the Ubuntu server packages we don't want:
 
 ```
-$ sudo apt remove bcache-tools btrfs-progs cloud-guest-utils cloud-initramfs-copymods cloud-initramfs-dyn-netconf xfsprogs lxd-agent-loader open-iscsi open-vm-tools
+$ sudo apt remove bcache-tools btrfs-progs cloud-guest-utils cloud-initramfs-copymods cloud-initramfs-dyn-netconf lxd-agent-loader open-iscsi open-vm-tools
 ```
 
 snapd is trickier to remove, [see this guide for instructions.](https://github.com/ltsp/ltsp/wiki/Client-Choices-and-Performance) You can shave almost 1 GB off your LTSP image size and make apps load faster by disabling snapd.
