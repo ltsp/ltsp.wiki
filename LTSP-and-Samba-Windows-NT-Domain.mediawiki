@@ -1,6 +1,6 @@
 I succeeded to install a LTSP test setup using our Samba DC for user authentication. I will describe here what I did to achieve that. Please note that my configuration is a test setup using a rather quick and dirty approach.
 
-Ubuntu 21.04 and later have the option to join an Active Directory domain at install time. This is using sssd-ad in the background. This guide does not cover using sssd-ad, which is what you'd want to use for using AD in production but it can be quite involved to configure. In most cases LTSP administrators would be recommended to use LDAPS via sssd-ldap for authentication.
+Ubuntu 20.04 and later have the option to join an Active Directory domain at install time. This is using sssd-ad in the background. This guide does not cover using sssd-ad, which is what you'd want to use for using AD in production but it can be quite involved to configure. In most cases LTSP administrators would be recommended to use LDAPS via nslcd or sssd-ldap for authentication.
 
 First you need a running LTSP server. When using the chrootless mode, you need to configure your server for user authentication using samba/winbind (you need that because the client is a clone of the server). When using a VM disk image you’ll need to configure your VM accordingly.
 
