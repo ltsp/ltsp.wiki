@@ -40,9 +40,12 @@ It turns out that there is an option for `ltsp.conf` which makes possible to set
 
 This option is not documented at [the ltsp.conf page at ltsp.org](https://ltsp.org/man/ltsp.conf/), but fortunately some time ago the main developer answered that by IRC [here](https://irclogs.ltsp.org/?d=2021-03-18) and [here](https://irclogs.ltsp.org/?d=2021-03-19) and [**mostly here**](https://irclogs.ltsp.org/?d=2020-03-03)
 
-The option is called `ADMINISTRATIVE_CLIENT` and if set to 1 in `ltsp.conf` enables administrative clients (i.e. clients with, say so, _root abilities_). This can be achieved in two different ways
+The option is called `ADMINISTRATIVE_CLIENT` and if set to 1 in `ltsp.conf` enables administrative clients (i.e. clients with, say so, _root abilities_).
 
- - Setting it for a single client. In this case, you have to set it under a MAC tag in `ltsp.conf`, and only that RPi will be *always _administrative:_*
+**The very important issue here is that the ltsp.conf file to be edited is not in the server's `/etc/ltsp/ltsp.conf` file but at the raspios chroot folder usually at `/srv/ltsp/[name_of_your_raspios_chroot]/etc/ltsp/ltsp.conf`, for instance `/srv/ltsp/raspios/etc/ltsp/ltsp.conf`**
+
+With this in mind, we can just 
+
  ```
 ltsp.conf
 # MAC address, IP address, or hostname sections can be used to apply settings
@@ -50,17 +53,8 @@ ltsp.conf
 [b8:27:eb:4f:15:95]
 ADMINISTRATIVE_CLIENT=1
 ```
+Then a `ltsp image` must be executed for the changes to take effect. After this, the specified RaspberryPi can install software and make the changes permanent. Notice that at the login screen of the administrative RPi the only available user for login is the user `pi`. To use the RPi as a regular client just comment the suitable lines in the raspios `ltsp.conf` file and `ltsp image` again.
 
- - Or you can set it under the `[clients]` section of `ltsp.conf`:
-
-```
-ltsp.conf
-# In the special [clients] section, parameters for all clients can be defined.
-# Most ltsp.conf parameters should be placed here.
-[clients]
-ADMINISTRATIVE_CLIENT=1
-```
-In this case *all the newly booted RPi will be _administrative_*, what is not desirable, but the advantage is that when you set it, the next booted RPi would behave as administrative and you can just comment the `ADMINISTRATIVE_CLIENT` line to return to the normal status, and ther is no need for tracking RPi MAC adresses at all.
 
 #### Finishing it all
 
