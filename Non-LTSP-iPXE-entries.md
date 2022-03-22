@@ -15,9 +15,20 @@ mkdir /srv/ltsp/cdrom
 mount -o loop,ro ubuntu-12.04.5-desktop-i386.iso /srv/ltsp/cdrom
 ltsp kernel cdrom
 ```
+NOTE: Tested 21.10 64bit and that also worked.
 
+Optional add to /etc/fstab for automatic mounting
+```shell
+/srv/ltsp/isos/ubuntu-12.04.5-desktop-i386.iso   /srv/ltsp/cdrom        iso9660 loop,ro 0 0
+```
 And create the following iPXE entry to /usr/share/ltsp/server/ipxe/ltsp-en.ipxe:
 
+Add menu item just after Other options
+```shell
+item --key u cdrom               Ubuntu 21.10 64bit ISO
+```
+
+Add logic
 ```shell
 :cdrom
 set cmdline root=/dev/nfs nfsroot=${srv}:/srv/ltsp/${img} netboot=nfs boot=casper ip=dhcp
