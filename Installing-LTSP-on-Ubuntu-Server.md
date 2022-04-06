@@ -1,6 +1,6 @@
 # Installing LTSP on Ubuntu Server
 
-This guide is an earlier and simpler version of [Notes on configuring a ZFS LTSP server](https://htmlpreview.github.io/?https://github.com/danboid/dox/blob/main/LTSP/LTSP+ZFS.html) which covers configuring LTSP so that each user has a ZFS home directory and other advanced topics such as configuring SSH to use google-authenticator for 2FA.
+This guide is an earlier and simpler version of [Notes on configuring a ZFS LTSP server](https://htmlpreview.github.io/?https://github.com/danboid/dox/blob/main/LTSP/LTSP+ZFS.html) which covers configuring LTSP so that each user has a unique ZFS home directory/dataset and other advanced topics such as configuring SSH to use google-authenticator for 2FA.
 
 ## Background
 
