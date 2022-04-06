@@ -1,5 +1,7 @@
 # Installing LTSP on Ubuntu Server
 
+This guide is an earlier and simpler version of [Notes on configuring a ZFS LTSP server](https://htmlpreview.github.io/?https://github.com/danboid/dox/blob/main/LTSP/LTSP+ZFS.html) which covers configuring LTSP so that each user has a ZFS home directory and other advanced topics such as configuring SSH to use google-authenticator for 2FA.
+
 ## Background
 
 We are going to use **Ubuntu Server 20.04** as the base OS for our new LTSP (Linux Terminal Server Project) server. 20.04 is currently the latest Ubuntu LTS release, supported until at least 2025. I used the server version because the installer has more disk options than the desktop versions of Ubuntu. 
