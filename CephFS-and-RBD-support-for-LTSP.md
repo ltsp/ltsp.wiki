@@ -15,9 +15,9 @@ This allows for home directories to be mounted via CephFS, which is a fully POSI
 
 # Status
 
-Markus has used LTSP/RBD on a production system successfully for a number of years but his patches were not merged into LTSP. It would seem the primary reason was that the main LTSP developer (AlkisG) doesn't have the time and/or resources to properly test and integrate Markus' patches. As a result, there is currently no real documentation for configuring LTSP/RBD beyond following Markus' comments in the closed [github RBD pull request](https://github.com/ltsp/ltsp/pull/50) and you would need to use his (now quite outdated) LTSP fork.
+Markus has used LTSP/RBD on a production system successfully for a number of years but his patches were not merged into LTSP. It would seem the primary reason was that the main LTSP developer (AlkisG) doesn't have the time and/or resources to properly test and integrate Markus' patches. As a result, there is currently no real documentation for configuring LTSP/RBD beyond following Markus' comments in the closed [github RBD pull request](https://github.com/ltsp/ltsp/pull/50) and you would need to use his now quite outdated LTSP fork.
 
-AlkisG has said he would consider merging RBD support if there was more interest or if he was sponsored to do the work required to integrate the patches.
+AlkisG said he would consider merging RBD support if there was more interest or if he was sponsored to do the work required to integrate the patches to his satisfaction.
 
 # Contact
 Please let Markus know if you are interested in Ceph support for LTSP: mark@flaneur.tv
