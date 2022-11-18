@@ -1,6 +1,6 @@
-In the coming month I will add support for booting LTSP clients from RDB (Rados block devices), which is a block storage layer based on the Ceph redundant distributed storage cluster technology.
+A LTSP user (Markus) has added support for booting LTSP clients from RBD (Rados Block Devices), which is a block storage layer based on the Ceph redundant distributed storage cluster technology.
 
-Home directories will be mounted via CephFS, which is a fully POSIX compliant network file system based on the same Ceph storage cluster.
+This allows for home directories to be mounted via CephFS, which is a fully POSIX compliant network file system based on the same Ceph storage cluster.
 
 # Advantages
 * Distributed redundancy 
@@ -13,17 +13,19 @@ Home directories will be mounted via CephFS, which is a fully POSIX compliant ne
 * Replacing faulty disks is trivial.
 * Automatic online fault recovery
 
-# Contact
-Please let me know, if you are interested in Ceph support for LTSP: mark@flaneur.tv
+# Status
 
-I am also interested to hear, what requirements exist in your organisation:
+Markus has used LTSP/RBD on a production system successfully for a number of years but his patches were not merged into LTSP. It would seem the primary reason was that the main LTSP developer (AlkisG) doesn't have the time and/or resources to properly test and integrate Markus' patches. As a result, there is currently no real documentation for configuring LTSP/RBD beyond following Markus' comments in the closed [github RBD pull request](https://github.com/ltsp/ltsp/pull/50) and you would need to use his (now quite outdated) LTSP fork.
+
+AlkisG has said he would consider merging RBD support if there was more interest or if he was sponsored to do the work required to integrate the patches.
+
+# Contact
+Please let Markus know if you are interested in Ceph support for LTSP: mark@flaneur.tv
+
+What requirements exist in your organisation:
+
 * How many clients?
 * Thin or Fat clients?
 * How many users?
 * How much data storage for home?
 * Are you using LTSP cluster feature currently?
-
-I'll continuously update this Wiki page to inform about progress, obstacles and objectives.
-
-My best regards,
-Markus
