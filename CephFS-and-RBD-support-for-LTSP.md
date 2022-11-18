@@ -1,4 +1,4 @@
-A LTSP user (Markus) has added support for booting LTSP clients from RBD (Rados Block Devices), which is a block storage layer based on the Ceph redundant distributed storage cluster technology.
+A LTSP user, Markus, has created a fork of LTSP that enables booting clients from RBD (Rados Block Devices), a block storage layer based on the Ceph redundant distributed storage cluster technology.
 
 This allows for home directories to be mounted via CephFS, which is a fully POSIX compliant network file system based on the same Ceph storage cluster.
 
