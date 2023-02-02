@@ -74,3 +74,5 @@ kernel /ltsp/${img}/vmlinuz initrd=initrd.img ${cmdline}
 initrd /ltsp/${img}/initrd.img
 boot || goto failed
 ```
+For ltsp sshfs working properly, you shoud install sshfs package:
+`sudo install sshfs`
