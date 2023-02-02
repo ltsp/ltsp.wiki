@@ -77,5 +77,5 @@ boot || goto failed
 ## Booting LTSP image with sshfs support
 For *ltsp sshfs* working properly, you shoud install *sshfs* package:
 ```
-sudo install sshfs
+sudo apt install sshfs
 ```
