@@ -215,7 +215,7 @@ Dispositivo Comienzo  Final Sectores Tamaño Tipo
 SD.img1        32768  65535    32768    16M Datos básicos de Microsoft
 SD.img2        65536 430079   364544   178M Sistema EFI
 ```
-2. We need to keep in mind two data from the previous output: **The sector size** (512 bytes) **and the end of the partition** (in our case the partition 2 ends at sector 4300079.
+2. We need to keep in mind two data from the previous output: **The sector size** (512 bytes) **and the end of the partition** (in our case the partition 2 ends at sector 430079.
 3. With those data in mind we will _shave_ the image file with `truncate`. But because we have a GPT partition table, we must take that into account and add a certain amount of free space at the end (33 sectors)
 ```
 truncate --size=$[(430079+1+33)*512] SD.img <-- Notice the 33 extra sectors for GPT table backup
