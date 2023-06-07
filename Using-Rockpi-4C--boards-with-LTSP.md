@@ -49,25 +49,25 @@ Fortunately the official Rockpi 4C+ Debian image provides a reasonably simple wa
 
 - Now we are going to follow most of the [steps given in ltsp.org for Raspios](https://ltsp.org/docs/installation/raspios/) but adapted to our needs:
 
-1. [Download the official Rockpi 4C+ Debian image](https://github.com/radxa-build/rock-4c-plus/releases/download/20230312-1521/rock-4c-plus_debian_bullseye_kde_b55.img.xz), decompress the downloaded file and if you want, rename the obtained `img` file to a simpler name to ease the things later, let's say `rockpi.img`.
+1. [Download the official Rockpi 4C+ Debian image](https://github.com/radxa-build/rock-4c-plus/releases/download/20230312-1521/rock-4c-plus_debian_bullseye_kde_b55.img.xz), decompress the downloaded file and if you want, rename the obtained `img` file to a simpler name to ease the things later, let's say `rock4cplus.img`.
 
 2. Then we setup a loopback device with the downloaded image:
 ```
 losetup -f # to get a free device, we will assume /dev/loop8
-losetup -rP /dev/loop8 rockpi.img
+losetup -rP /dev/loop8 rock4cplus.img
 ```
 
 If we make ls /dev we notice that two new partitions will appear, in my case they were `/dev/sdd1` and `/dev/sdd2.` You must figure out which are the names of yours, anyway you must mount the root filesystem partition in the next step. In my case it was `/dev/sdd2.`
 
 3. We mount it and copy the files in the root filesystem to our /srv/ltsp folder:
-`cp -a /mnt/. /srv/ltsp/rockpi`
+`cp -a /mnt/. /srv/ltsp/rock4cplus`
 
 4. After that, we unmount the filesystem and detachthe loopback device.
 ```
 umount /mnt
 losetup -d /dev/loop8
 ```
-Now we have our chroot under /srv/ltsp/rockpi, but we still have things to do to be able to use it properly.
+Now we have our chroot under /srv/ltsp/rock4cplus, but we still have things to do to be able to use it properly.
 
 5. Because the different architectures involved, you'll need to install qemu-user-static to be able to chroot:
 `apt-get-install qemu-user-static`
@@ -77,7 +77,7 @@ Now we have our chroot under /srv/ltsp/rockpi, but we still have things to do to
 sudo mount -o bind /run /mnt/run
 echo 'nameserver 8.8.4.4' | sudo tee -a /etc/resolv.conf
 ```
-Now we are able to `chroot /srv/ltsp/rockpi`
+Now we are able to `chroot /srv/ltsp/rock4cplus`
 
 7. We must install LTSP packages into the client's chroot:
 ```
@@ -94,9 +94,9 @@ ltsp ipxe
 ltsp nfs
 ltsp initrd
 ```
-10. Now it's just matter of creating the compressed rockpi image:
+10. Now it's just matter of creating the compressed rock4cplus image:
 
-`ltsp image rockpi --mksquashfs-params='-comp lzo'`
+`ltsp image rock4cplus --mksquashfs-params='-comp lzo'`
 
 ## Modifying the OS image to boot from network
 
@@ -109,14 +109,10 @@ Then comes the tricky part: to update the kernel arguments so uboot can do PXE b
 I reccomend you do all these steps through the serial console. [You can checkout how to do it here](https://wiki.radxa.com/Rockpi4/dev/serial-console) 
 Because serial console speed is the not-very-standard 1500000, you must have a USB to RS232 adapter capable of managing such speeds. After some trials [I found this inexpensive device based in the chip CH340G that works like a charm.](https://www.amazon.es/dp/B08T22HC8K?psc=1&ref=ppx_pop_dt_b_product_details)
 
-1. Once the image is written, boot one of your boards with it.
-2. Once booted gain 
+1. Once the image is written, boot one of your boards with it. 
+2. Log in and gain sudo/root access (User is `radxa`,  password `radxa`)
 
-
-`sudo mount /dev/sdd2 /mnt`
-Once mounted we chroot into our mounted filesystem
 ```
-sudo chroot /mnt
 cd /boot
 ```
 4. Inside the boot folder there is a text file, uEnv.txt with the following content:
@@ -126,10 +122,12 @@ cd /boot
 #   'rsetup' command to confiure device overlays;
 #   'sudo nano /etc/kernel/cmdline && sudo u-boot-update' to update kernel arguments.
 ```
-We well modify cmdline [adding mostly the same parameters as stated in Raspbios](https://ltsp.org/docs/installation/raspios/#ltsp-mode-netbooting) installation. cmdline file can be left as follows
+We will modify cmdline [adding mostly the same parameters as stated in Raspbios](https://ltsp.org/docs/installation/raspios/#ltsp-mode-netbooting) installation.
+
+So just do `sudo nano /etc/kernel/cmdline && sudo u-boot-update` and modify cmdlin file that should be left as follows (notice there is a single line:
 
 ```
-loglevel=4 ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rockpi,vers=3,tcp,nolock init=/usr/share/ltsp/client/init/init ltsp.image=images/rockpi.img console=ttyS2,1500000n8 console=ttyFIQ0,1500000n8 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 quiet splash
+loglevel=4 ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rock4cplus,vers=3,tcp,nolock init=/usr/share/ltsp/client/init/init ltsp.image=images/rock4cplus.img console=ttyS2,1500000n8 console=ttyFIQ0,1500000n8 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 quiet splash
 ```
 
 **IMPORTANT:** Remember to match nfsroot server IP and path for those of your particular setup (by default, LTSP uses 192.168.67.1) and also the name of the image.
@@ -142,11 +140,13 @@ loglevel=4 ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rockpi,vers=3,tcp
 The first two files are located at SD card /boot but the third is located outside /boot, at /usr/lib/linux-image-5.10.110-1-rockchip/
 So if we want to reduce the filesystem the best thing to do is to remove all the unnecesary files from the SD card.
 So what we do is copy the dtb file in /boot. This can be done also mounting the SD card in an appropiate mount point of the server, in that case you'll have to provide the appropiate paths.
-
+```
 mkdir /boot/fdt
-cp  /usr/lib/linux-image-5.10.110-1-rockchip/ rockchip/rk3399-rock-4c-plus.dtb /boot/fdt
+cp  /usr/lib/linux-image-5.10.110-1-rockchip/rockchip/rk3399-rock-4c-plus.dtb /boot/fdt
+```
+But still we need to tell uboot where to find the dtb file, because every time we mess editing `cmdline` and then `u-boot-update` the `extlinux.conf` file is overwritten and a default path for kernel, initrd, etc is set. So we will just manually edit` /boot/extlinux/extlinux.conf` providing the proper path for the dtb file. This can be done modifyng the line `fdtdir` in the appropiate section of the file (in our case, the commands under l0, the default label)
 
-But still we need to tell uboot where to find the dtb file, because every time we mess editing `cmdline` and then `u-boot-update` the `extlinux.conf` file is overwritten and a default path for kernel, initrd, etc is set. So we will just manually edit` /boot/extlinux/extlinux.conf` providing the proper path for the dtb file. This can be done modifyng the line `fdtdir` in the appropiate section of the file (in our case, the commands under l0, the default label) Also you should remove the `root={A NICE UUID}` command after `append`
+Instead of creating an specific folder for the dtb file you can just just in /boot, anyway, just make sure that you provide the correct path for `fdtdir` in the previous step. Also you should remove the `root={A NICE UUID}` command after `append`.
 
  Your extlinux.conf file should look more or less like this:
 
@@ -162,7 +162,7 @@ label l0
         initrd /boot/initrd.img-5.10.110-1-rockchip
         fdtdir /boot/fdt/
 
-        append ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rockpi,vers=3,tcp,nolock init=/usr/share/ltsp/client/init/init ltsp.image=images/rockpi.img loglevel=4 console=ttyS2,1500000n8 console=ttyFIQ0,1500000n8 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 quiet splash
+        append ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rock4cplus,vers=3,tcp,nolock init=/usr/share/ltsp/client/init/init ltsp.image=images/rock4cplus.img loglevel=4 console=ttyS2,1500000n8 console=ttyFIQ0,1500000n8 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 quiet splash
 
 label l0r
         menu label Debian GNU/Linux 11 (bullseye) 5.10.110-1-rockchip (rescue target)
@@ -170,7 +170,7 @@ label l0r
         initrd /boot/initrd.img-5.10.110-1-rockchip
         fdtdir /usr/lib/linux-image-5.10.110-1-rockchip/
 
-        append root=UUID=8087ba46-93d3-4f58-a640-231fd0aa806c ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rockpi,vers=3,tcp,nolock init=/usr/share/ltsp/client/init/init ltsp.image=images/rockpi.img loglevel=4 console=ttyS2,1500000n8 console=ttyFIQ0,1500000n8 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 splash single
+        append root=UUID=8087ba46-93d3-4f58-a640-231fd0aa806c ip=dhcp root=/dev/nfs nfsroot=192.168.2.1:/srv/ltsp/rock4cplus,vers=3,tcp,nolock init=/usr/share/ltsp/client/init/init ltsp.image=images/rock4cplus.img loglevel=4 console=ttyS2,1500000n8 console=ttyFIQ0,1500000n8 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 splash single
 ```
 
 Then you can take your SD card and enjoy booting your boards into LTSP mode.
