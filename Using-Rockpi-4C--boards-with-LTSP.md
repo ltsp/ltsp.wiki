@@ -1,8 +1,8 @@
 ## Introduction
 
-Having a LTSP setup with Raspberry Pi as clients is very cool and very easy of setup as well. However, Raspberry Pi market went crazy and we chose Rockpi 4C+ board to replace them. However, this was not as easy as RPi to setup mainly for the difficulties of getting help from the Rockpi community (nice but not as developed as RPi's)
+Having a LTSP setup with Raspberry Pi as clients is very cool and very easy of setup as well. However, Raspberry Pi market went crazy and we chose Rock 4C+ board to replace them. However, this was not as easy as RPi to setup mainly for the difficulties of getting help from the Rockpi community (nice but not as developed as RPi's)
 
-The main source of problems was the ability of a particular Rockpi 4C+ OS image able to modify uboot parameters easily and with a partition table compatible with LTSP way of doing the things.
+The main source of problems was the ability of a particular Rock 4C+ OS image able to modify uboot parameters easily and with a partition table compatible with LTSP way of doing the things.
 
 **Caution:** first of all, the whole process has been done taking from there and there until it has worked!!! So maybe there is a simpler, cleaner way of doing this. I apologize and, in case you devise a better way to get the task done, please share it!!!
 
@@ -41,15 +41,15 @@ Now with `/srv/ltsp` available we can setup our operating system image.
 
 ## Creation of operating system image in the server (Preparing the chroot)
 
-First of all I have to mention that there are several OS available for Rockpi 4C+. However, after many trial-and-error tests, **AFAIK that only the official Rockpi 4C+ Debian image makes it possible**. The reasons are:
+First of all I have to mention that there are several OS available for Rock 4C+. However, after many trial-and-error tests, **AFAIK that only the official Rock 4C+ Debian image makes it possible**. The reasons are:
 
 - The image is divided into 2 partitions, one for first setup scripts of boards (/config) and the other for all the / filesystem. Other images are divided in 5 partitions and it was impossible (for me) to make it work.
 - The main reason, however, is that most of the tested images are not able to do a PXE boot unless you enter uboot menu on every boot and issue the appropiate uboot commands. Moreover, the uboot implementation in these images makes not possible to save the environment in a SD card.
-Fortunately the official Rockpi 4C+ Debian image provides a reasonably simple way to get this done. We will get back on this later when preparing the SD card for booting.
+Fortunately the official Rock 4C+ Debian image provides a reasonably simple way to get this done. We will get back on this later when preparing the SD card for booting.
 
 - Now we are going to follow most of the [steps given in ltsp.org for Raspios](https://ltsp.org/docs/installation/raspios/) but adapted to our needs:
 
-1. [Download the official Rockpi 4C+ Debian image](https://github.com/radxa-build/rock-4c-plus/releases/download/20230312-1521/rock-4c-plus_debian_bullseye_kde_b55.img.xz), decompress the downloaded file and if you want, rename the obtained `img` file to a simpler name to ease the things later, let's say `rock4cplus.img`.
+1. [Download the official Rock 4C+ Debian image](https://github.com/radxa-build/rock-4c-plus/releases/download/20230312-1521/rock-4c-plus_debian_bullseye_kde_b55.img.xz), decompress the downloaded file and if you want, rename the obtained `img` file to a simpler name to ease the things later, let's say `rock4cplus.img`.
 
 2. Then we setup a loopback device with the downloaded image:
 ```
@@ -229,7 +229,7 @@ truncate --size=$[(430079+1+33)*512] SD.img <-- Notice the 33 extra sectors for 
 
 I've left the dump of the process [in this gist](https://gist.github.com/jtornero/8ea9990962b5d2ca8c4f277dd3b98d23).
 
-**¡Done!** Now you have your tiny boot image (in my case just about 210 Mb) that is easy and fast to be written to your Rockpi 4C+ Sd cards.
+**¡Done!** Now you have your tiny boot image (in my case just about 210 Mb) that is easy and fast to be written to your Rock 4C+ Sd cards.
 
 
 
