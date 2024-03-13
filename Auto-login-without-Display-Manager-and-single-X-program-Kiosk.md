@@ -5,7 +5,7 @@ Auto login can be implemented on the client to login to the TTY automatically wi
 - Auto login with agetty using systemd drop-in file on the client OS
 - Auto login for LTSP client, configured on the server OS
 - A user for the clients to auto log in to, created on the server OS
->The first one alone cannot take us to the Firefox window since without proper SSHFS/NFS mount, there is no `.xinitrc` for 'startx` to use.
+>The first one alone cannot take us to the Firefox window since without proper SSHFS/NFS mount, there is no `.xinitrc` for `startx` to use.
 
 >The second one alone won't technically "auto-login" the user, it just wait for the user to press enter on the login screen and hence we need user interaction.
 
